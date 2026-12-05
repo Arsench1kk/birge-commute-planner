@@ -10,7 +10,7 @@ Primary evidence: [verification report](verification.md), [Flutter test output](
 | --- | --- | --- | --- | --- |
 | R1 | TEAM.md, four sections, feature and folder owners | TEAM.md names Arsench1kk as owner of all three features, shared code, tests and release. Second owner/reviewer clauses are N/A for the approved solo format. | Arsench1kk | Verified |
 | R2 | Peer-reviewed PRs to main | Instructor-approved individual submission. Partner PR review and partner approval do not apply; no fictitious reviews were created. | Arsench1kk | N/A |
-| R3 | Commit balance and meaningful messages | Real implementation history is tracked as an individual project. The pair-contribution percentage is N/A. | Arsench1kk | Partial |
+| R3 | Commit balance and meaningful messages | Genuine implementation commits use the configured solo identity. The pair-contribution percentage is N/A. | Arsench1kk | Verified |
 | R4 | Changelog matches releases | CHANGELOG matches both prepared local APK versions. Published release page comparison is pending. | Arsench1kk | Partial |
 | R5 | One ApiClient type, HTTPS, timeout, status mapping, safe decode | ApiClient status, JSON, socket and ten-second timeout covered by API tests. HTTPS is default; the debug mock exception is limited to loopback or Android host alias. | Arsench1kk | Verified |
 | R6 | Sealed errors and exhaustive UI mapping | Sealed exception parts and exhaustive apiMessage switch compile under the analyzer. | Arsench1kk | Verified |
@@ -33,8 +33,8 @@ Primary evidence: [verification report](verification.md), [Flutter test output](
 | R23 | UI create, edit, confirmed delete and server response | Android debug and Flutter widget tests exercise the collection. Device HTTP create/update/delete and test confirmation are recorded. | Arsench1kk | Verified |
 | R24 | Validated keyboard-safe form | Form states contain controllers disposed with the screen, field validators, date picker, category dropdown, scroll and keyboard dismissal. | Arsench1kk | Verified |
 | R25 | PopScope and saved form result | Widget tests exercise clean Back, dirty confirmation, successful typed edit and confirmed deletion. | Arsench1kk | Verified |
-| R26 | Busy controls and one request per action | Automated one-POST guard verified with a pending response. See verification report for device network profiling status. | Arsench1kk | Partial |
-| R27 | Grid from 600 px and external links | Catalogue wide-grid test at 600+ and HTTPS link handling implemented. Native launch of every OSM type is unverified. | Arsench1kk | Partial |
+| R26 | Busy controls and one request per action | Automated one-POST guard with a pending response and one actual POST captured in the Android Dart VM HTTP Network profiler after two taps. | Arsench1kk | Verified |
+| R27 | Grid from 600 px and external links | Catalogue wide-grid test at 600+ and HTTPS link handling implemented. Unit tests cover typed URLs. Android handed off the OSM node URL; the external browser reported a DNS error loading the page. | Arsench1kk | Partial |
 | R28 | Standard navigation and initial route | Route constants and automatic back navigation. Auth widget test verifies catalogue is the signed-in entry. | Arsench1kk | Verified |
 | R29 | Secure token and restart/sign-out | Secure storage tests cover restart and deletion, auth gate test covers 401. | Arsench1kk | Verified |
 | R30 | Documents cache and dedicated offline state | Tests cover cache reopen and matching query. Android debug returned the cached catalogue after disabling connectivity and restarting. | Arsench1kk | Verified |
@@ -42,7 +42,7 @@ Primary evidence: [verification report](verification.md), [Flutter test output](
 | R32 | Durable photo and settings | DeviceStorage test creates a reopened SettingsStore and verifies durable photo bytes after removal of the original. | Arsench1kk | Verified |
 | R33 | Package verdicts and committed lockfile | docs/packages.md covers pinned direct packages and pubspec.lock is in the submission files. | Arsench1kk | Verified |
 | R34 | Folder and build-method conventions | Source structure audit checks feature/core boundaries, one class per file including library parts, no utils.dart and build methods at most 60 lines. | Arsench1kk | Verified |
-| R35 | Ten timed offline tests and specified coverage | Thirty-seven tests passed in 8.44 seconds, covering model parsing, MockClient, data/offline notifier behaviour and Retry in both lists. | Arsench1kk | Verified |
+| R35 | Ten timed offline tests and specified coverage | Thirty-nine tests passed in 9.67 seconds; the earlier targeted 31-test subset passed in 6.74 seconds, covering model parsing, MockClient, data/offline notifier behaviour and Retry in both lists. | Arsench1kk | Verified |
 | R36 | Test each defended rule | Core validation and async guard tests pass. An additional targeted test is needed for any new rule claimed on defence day. | Arsench1kk | Partial |
 | R37 | Analyzer, format and README outputs | Analyzer and formatter outputs in verification report; lint options enable unawaited_futures and avoid_print. | Arsench1kk | Verified |
 | R38 | Diagnostic logging and annotated crash | Actual Dart TypeError, first app frame and column recorded in docs/trace.md. | Arsench1kk | Verified |
@@ -52,7 +52,7 @@ Primary evidence: [verification report](verification.md), [Flutter test output](
 | R42 | Adaptive icon and Android 12 splash | Built app contains native BIRGE brand icon and splash, camera and internet declarations. iOS Xcode configuration contains a camera usage string. | Arsench1kk | Verified |
 | R43 | Split obfuscated APK, versioned symbols, real device | Signed split obfuscated ARM64 files and symbols are local. Physical Android and mobile-data installation are pending. | Arsench1kk | External |
 | R44 | Two GitHub Releases and fourteen checks | Local v1.0.0 and v1.1.0 assets are prepared. Actual GitHub Releases and official fourteen-box wording are pending. | Arsench1kk | External |
-| R45 | Complete README with decisions | README has screenshots, commands, architecture, real count, individual owner and decisions. GitHub release proof is pending. | Arsench1kk | Partial |
+| R45 | Complete README with decisions | README contains four screenshots, real/fake run commands, five architecture lines, actual test count, solo ownership and eleven attributed decisions. | Arsench1kk | Verified |
 
 ## Final Project additions
 
@@ -63,19 +63,19 @@ Primary evidence: [verification report](verification.md), [Flutter test output](
 | F3 | Full auth gate and 401 | Auth tests cover initial validation, restored session and removal after 401. | Arsench1kk | Verified |
 | F4 | Server-side pagination or debounced search | Photon server-side query was verified; widget/notifier tests cover the debounce and superseded response. | Arsench1kk | Verified |
 | F5 | Tested join at model level | CommuteDetails.join is exercised for both matches and a missing location or conflicting OSM type. | Arsench1kk | Verified |
-| F6 | Two adaptive screens, theme and largest font | Both list layouts switch at 600 logical px, and the theme supports dark. Use device evidence for maximum font and rotation coverage. | Arsench1kk | Partial |
+| F6 | Two adaptive screens, theme and largest font | LayoutBuilder switches both lists at 600 logical px. Android smoke covered dark theme, 200% font and landscape; a widget test covers 2x narrow text. | Arsench1kk | Verified |
 | F7 | Confirmation, busy, states, validation | Destructive actions confirm, forms validate and async controls expose busy state. Confirmed delete and Retry have widget tests. | Arsench1kk | Verified |
 | F8 | Public catalogue and REST CRUD with named origins | Live Photon and JSON Server tested with HTTPS public catalogue plus local debug CRUD, named in TEAM.md. | Arsench1kk | Verified |
 | F9 | Offline and recovery for both resources | Android airplane-mode cold boot restores the cached catalogue. Widget tests cover the collection offline message and successful Retry. | Arsench1kk | Verified |
-| F10 | Specific error outcomes | Transport maps 401/404/other 4xx/5xx/connection/invalid JSON with UI messages. Widget tests cover 401, 503 and disconnect; checks of all typed errors in Android UI remain. | Arsench1kk | Partial |
+| F10 | Specific error outcomes | Transport maps 401/404/other 4xx/5xx/connection/invalid JSON with UI messages. Widget tests cover 401, 404 with return action, 503 and disconnect; checks of all typed errors in Android UI remain. | Arsench1kk | Partial |
 | F11 | Entire fake-mode demo | Defence APK and fake flow tests exercise deterministic repositories. Login and device settings remain local. | Arsench1kk | Verified |
-| F12 | Fifteen timed offline tests, feature widgets and gate | At least 15 tests pass with widgets for Locations, Commutes and Account gate. Elapsed times are recorded separately. | Arsench1kk | Verified |
+| F12 | Fifteen timed offline tests, feature widgets and gate | All 39 tests pass in 9.67 seconds including widget tests for the three features and auth gate. | Arsench1kk | Verified |
 | F13 | Formatting, lint and structure | Clean format, analyzer, layer check and source audit. Smoke tests exercise debug state transitions. | Arsench1kk | Verified |
 | F14 | 10–15 decisions with owner and rejected alternative | Eleven owner-attributed decisions and rejected alternatives in docs/decisions.md and README. | Arsench1kk | Verified |
 | F15 | Milestone and final release | Both genuine local signed versioned APKs exist. Week-15 milestone sign-off and published GitHub release pages are unverified. | Arsench1kk | External |
 | F16 | Signed release identity, symbols and checklist | Local signed split APKs, icons, splash and symbols are ready. Some official fourteen checklist proofs remain external. | Arsench1kk | Partial |
 | F17 | Real Android and release About screenshot | The installed Android emulator release shows 1.1.0 (2), release, defence and catalogue host. Physical handset and mobile-data check are pending. | Arsench1kk | External |
-| F18 | Standalone README plus two-minute walkthrough | README and four real app screenshots are present. See the recording link and verification report for final video and publication evidence. | Arsench1kk | Partial |
+| F18 | Standalone README plus two-minute walkthrough | README includes four Android screenshots, reproducible commands, architecture, test count, authorship and decisions. The 1:45 main-flow recording was captured on a signed v1.1.0 build. | Arsench1kk | Verified |
 
 ## Individual submission and external acceptance
 

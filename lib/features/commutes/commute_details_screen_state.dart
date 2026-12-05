@@ -82,6 +82,7 @@ class _CommuteDetailsScreenState extends State<CommuteDetailsScreen> {
             retry: error is NotFoundException
                 ? () => Navigator.maybePop(context)
                 : _retry,
+            retryLabel: error is NotFoundException ? 'К списку' : 'Повторить',
             emptyText: 'Поездка не найдена.',
             emptyAction: () => Navigator.maybePop(context),
             emptyLabel: 'К списку',

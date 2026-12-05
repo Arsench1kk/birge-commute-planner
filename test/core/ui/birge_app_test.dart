@@ -135,4 +135,50 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Мои поездки'), findsOneWidget);
   });
+  testWidgets('a newly selected endpoint clears the form validation error', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(700, 1050);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+    final account = AccountNotifier(TestAccountRepository(), signedIn: true);
+    addTearDown(account.dispose);
+    await tester.pumpWidget(app(account, FakeCommutesRepository()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Абай'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Запланировать поездку отсюда'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Выбрать место'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Satpayev');
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Сатпаева'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Выбрать место'));
+    await tester.pumpAndSettle();
+    expect(find.text('Сатпаева'), findsOneWidget);
+    expect(find.text('Выберите место'), findsNothing);
+  });
+  testWidgets(
+    'deleted commute detail provides an explicit way back to the list',
+    (tester) async {
+      final account = AccountNotifier(TestAccountRepository(), signedIn: true);
+      addTearDown(account.dispose);
+      final commutes = FakeCommutesRepository();
+      await tester.pumpWidget(app(account, commutes));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Поездки'));
+      await tester.pumpAndSettle();
+      await commutes.delete('demo');
+      await tester.tap(find.text('Abay → Satpayev'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Запись больше недоступна'), findsOneWidget);
+      await tester.tap(find.text('К списку'));
+      await tester.pumpAndSettle();
+      expect(find.text('Мои поездки'), findsOneWidget);
+    },
+  );
 }

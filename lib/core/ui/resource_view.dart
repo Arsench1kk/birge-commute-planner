@@ -13,6 +13,7 @@ class ResourceView extends StatelessWidget {
     required this.emptyAction,
     required this.emptyLabel,
     required this.child,
+    this.retryLabel = 'Повторить',
     super.key,
   });
 
@@ -20,6 +21,7 @@ class ResourceView extends StatelessWidget {
   final ApiException? error;
   final bool empty;
   final VoidCallback retry;
+  final String retryLabel;
   final String emptyText;
   final VoidCallback emptyAction;
   final String emptyLabel;
@@ -49,7 +51,7 @@ class ResourceView extends StatelessWidget {
             const SizedBox(height: 12),
             OutlinedButton(
               onPressed: failure == null ? emptyAction : retry,
-              child: Text(failure == null ? emptyLabel : 'Повторить'),
+              child: Text(failure == null ? emptyLabel : retryLabel),
             ),
           ],
         ),

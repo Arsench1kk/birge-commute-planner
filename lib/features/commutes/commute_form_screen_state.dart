@@ -207,7 +207,9 @@ class _CommuteFormScreenState extends State<CommuteFormScreen> {
     final keyValue = origin ? _originKey : _destinationKey;
     return FormField<void>(
       validator: (_) {
-        if (keyValue == null) return 'Выберите место';
+        if ((origin ? _originKey : _destinationKey) == null) {
+          return 'Выберите место';
+        }
         if (!origin &&
             (_originKey == _destinationKey ||
                 (_origin != null &&

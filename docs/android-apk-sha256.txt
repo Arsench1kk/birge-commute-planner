@@ -1,2 +1,2 @@
 56e18dcc0d3bfcc82dd6d99af2ddc9f092fd3eece6d43e551fd32df05ee239d6  releases/1.0.0+1/app-arm64-v8a-release.apk
-be4c5e91115379d75345ac654b49e6102f129a1bba6c24bf112f4e1e60a3066e  releases/1.1.0+2/app-arm64-v8a-release.apk
+ffacbc5fae9bdde2dec9bbdb9e9c1d604d487ea997119b454d35e9906fb3e640  releases/1.1.0+2/app-arm64-v8a-release.apk

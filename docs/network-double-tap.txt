@@ -1,0 +1,1 @@
+Android emulator debug. Two input taps dispatched together. Dart VM service Network profiler observed 1 POST /commute-plans request(s).

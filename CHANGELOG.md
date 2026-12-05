@@ -4,7 +4,9 @@
 
 - Improved compact and wide catalogue and commute layouts.
 - Refined the edit flow and verified authentication, retry, join and confirmed deletion in offline Flutter tests.
-- Isolated concurrent cache writes and handled a session ending while a private request is in flight.
+- Preserved recent catalogue queries across a cold offline restart and handled a session ending during a private request.
+- Clear the place validation message as soon as a new point is selected.
+- Return to the list from the missing-commute screen.
 
 ## 1.0.0
 

@@ -40,9 +40,9 @@ dart format --output=none --set-exit-if-changed .
 flutter test --no-pub -r expanded
 ```
 
-The final run passed 37 tests in 8.44 seconds. Static analysis, formatting and the layer check were clean.
+The final run passed 39 tests in 9.67 seconds. Static analysis, formatting and the layer check were clean.
 
-[Verification report](docs/verification.md) · [63-row audit](docs/compliance.md) · [Postman collection](docs/birge-commute.postman_collection.json) · [Newman run](docs/newman-run.txt) · [Package decisions](docs/packages.md)
+[Recorded demo from the signed Android APK](docs/main-flow.mp4) · [Verification report](docs/verification.md) · [63-row audit](docs/compliance.md) · [Postman collection](docs/birge-commute.postman_collection.json) · [Newman run](docs/newman-run.txt) · [Package decisions](docs/packages.md)
 
 ## Author
 
@@ -84,17 +84,17 @@ For an online release, use `--dart-define-from-file=env/prod.json` and pass the 
 
 The instructor's official wording is pending. This version tracks the proof collected locally.
 
-- [x] Reverse-domain application ID and Flutter SDK defaults.
-- [x] Version and build number in pubspec.
-- [x] Signing inputs ignored by Git.
-- [x] Owner's upload key used for local signing.
+- [x] Reverse-domain application ID and Flutter SDK defaults. [Gradle configuration](android/app/build.gradle.kts)
+- [x] Version and build number in [pubspec](pubspec.yaml).
+- [x] Signing inputs ignored by Git. [Ignore rules](.gitignore)
+- [x] Owner's upload key used for local signing. [Certificate](docs/upload-certificate.txt) · [APK verification](docs/signed-v1.1.0.txt)
 - [ ] Off-device key backup.
-- [x] Production and defence presets.
-- [x] Photon and local CRUD contract verified.
-- [x] About implements package and environment metadata.
-- [x] Environment constants centralized in Env.
-- [x] Adaptive icon, Android 12 splash, app label and network/camera declarations.
-- [x] Split ARM64 APK and obfuscation symbols prepared per version.
+- [x] [Production](env/prod.json) and [defence](env/defence.json) presets.
+- [x] Photon and local CRUD contract verified. [Newman transcript](docs/newman-run.txt)
+- [x] About shows package and environment metadata. [Installed release](docs/screenshot_about_release.png)
+- [x] Environment constants centralized in [Env](lib/core/env.dart).
+- [x] Adaptive icon, Android 12 splash, app label and network/camera declarations. [Brand assets](assets/brand) · [Android manifest](android/app/src/main/AndroidManifest.xml)
+- [x] Split ARM64 APK and obfuscation symbols prepared per version. [APK digests](docs/android-apk-sha256.txt) · [Verification report](docs/verification.md)
 - [ ] GitHub Releases with uploaded ARM64 assets.
-- [x] Analyzer, formatter, offline tests and layer check.
+- [x] Analyzer, formatter, offline tests and layer check. [Test transcript](docs/flutter-tests.txt) · [Verification report](docs/verification.md)
 - [ ] Release install on physical Android and CRUD over mobile data.

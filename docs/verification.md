@@ -17,15 +17,22 @@ The Android tests use an emulator and synthetic data. Defence APKs are signed lo
 - `flutter analyze --no-pub` reported **No issues found**.
 - `dart format --output=none --set-exit-if-changed .` reported **73 files, 0 changed**.
 - `./tool/check_layers.sh` completed with empty output. A separate structure scan found one class per file and a longest widget build of 55 lines.
-- `flutter test --no-pub -r expanded` passed **37 tests** with a measured wall time of **8.44 seconds**. The suite covers auth gate/401, real model contracts through MockClient, Retry logic, dirty-form navigation, cache recovery, large text and confirmed deletion. [Test transcript](flutter-tests.txt)
+- `flutter test --no-pub -r expanded` passed **39 tests**. The final full-suite run measured **9.67 seconds** wall-clock. The focused 31-test Lab 02 set took **6.74 seconds** before the additional 404 route test. The suite covers auth gate/401, real model contracts through MockClient, Retry logic, dirty-form navigation, cache recovery, large text and confirmed deletion. [Test transcript](flutter-tests.txt)
 - Android debug on the final source loaded Photon results, created a trip using both catalogued places, displayed their joined details, edited it, confirmed deletion and recovered the catalogue on an airplane-mode cold start. The app retained the demo session. [Offline screenshot](offline.png)
+- The signed Android build remained navigable at 200% text size. The catalogue and commute list were also opened in landscape. [Large text](large-text.png) · [Wide catalogue](wide-catalogue.png) · [Wide commutes](wide-commutes.png)
 - The iOS simulator build completed and opened the login screen. This is the iOS smoke boundary.
 - The additional cache case preserves eight recent query responses, serializes concurrent updates, and reads the legacy single-query format. A regression test reopens the cache after two concurrent writes.
+
+## Audit boundary
+
+The public icon, source, native assets and test outputs are ready in the local Git repository. Two local signed ARM64 artifacts exist. v1.0.0 was built during milestone development before the source repository's initial commit. Its APK and symbols are the retained milestone artifacts. A GitHub tag that points to an exact v1.0.0 source revision has not been established.
+
+The OpenStreetMap action handed off the expected node URL to the Android WebView handler. The handler displayed a DNS error while loading the remote page. The app-level hand-off and URL are observable. Rendering the external page requires network access in that handler.
 
 ## Before defence
 
 - Provide or configure a dedicated HTTPS mock origin with the verified `/commute-plans` contract.
-- Install the online release APK on physical Android and use mobile data. The local user owns only an iPhone, so physical Android proof needs a borrowed device.
+- Install the online release APK on physical Android and use mobile data. Physical Android proof can be recorded on a borrowed device.
 - Publish both releases from the submission repository under the approved channel. The local build timestamp records preparation, without a claim of timely week-15 sign-off.
 - Obtain the exact official fourteen checklist items and any required Postman Desktop screenshot for each API.
 - Confirm whether the instructor requires a new app-specific signing key and an off-device backup. The two prepared APKs use the existing course upload key.
@@ -37,4 +44,6 @@ The Android tests use an emulator and synthetic data. Defence APKs are signed lo
 - About in the installed final APK showed 1.1.0 (2), release, defence, and photon.komoot.io. [Android About](screenshot_about_release.png)
 - Camera refusal kept the profile screen usable. [Permission smoke](camera-denial.png) · [Weekly schedule](week.png) · [iOS login](ios-login.png)
 - Both APK signatures and certificate digests passed apksigner verification using the existing owner-controlled course key. [Certificate](upload-certificate.txt) · [v1.0.0 signature](signed-v1.0.0.txt) · [v1.1.0 signature](signed-v1.1.0.txt) · [SHA-256](android-apk-sha256.txt)
-- A rapid double input command on Android saved a single record in the disposable CRUD store. The automated pending-response test also observed one create. The attempted Dart VM network-profile extraction did not complete, so DevTools evidence remains pending.
+- A rapid double input command on Android saved a single record in the disposable CRUD store. The automated pending-response test also observed one create. The final emulator run captured one POST through the Dart VM HTTP Network profiler used by DevTools. [Network evidence](network-double-tap.txt)
+
+The main-flow video runs **1 minute 45 seconds**. It was captured from a signed v1.1.0 Android emulator build before the final 404 button-label adjustment in airplane mode and includes sign-in, planning around two selected places, schedule, deletion and About. [Recorded demo](main-flow.mp4)
