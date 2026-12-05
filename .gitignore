@@ -1,0 +1,14 @@
+.dart_tool/
+.flutter-plugins-dependencies
+build/
+coverage/
+releases/
+mock/db.local.json
+mock/db.commute.local.json
+android/key.properties
+android/local.properties
+*.jks
+*.keystore
+.DS_Store
+
+*.iml

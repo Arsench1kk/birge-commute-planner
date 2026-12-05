@@ -1,0 +1,273 @@
+{
+  "info": {
+    "name": "BIRGE Commute Planner | Proposal API checks",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "catalogueOrigin",
+      "value": "https://photon.komoot.io"
+    },
+    {
+      "key": "crudOrigin",
+      "value": "http://127.0.0.1:3010"
+    },
+    {
+      "key": "originPlaceKey",
+      "value": ""
+    },
+    {
+      "key": "destinationPlaceKey",
+      "value": ""
+    },
+    {
+      "key": "commuteId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Catalogue | search Abay",
+      "request": {
+        "method": "GET",
+        "url": "{{catalogueOrigin}}/api/?q=Abay&bbox=76.80%2C43.15%2C77.05%2C43.36&limit=5"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP status', () => pm.expect([200]).to.include(pm.response.code));",
+              "const result = pm.response.json();",
+              "pm.test('GeoJSON with Almaty coordinates and typed OSM identifiers', () => {",
+              "  pm.expect(result.type).to.eql('FeatureCollection');",
+              "  pm.expect(result.features).to.have.length.within(1, 5);",
+              "  result.features.forEach(({properties, geometry}) => {",
+              "    pm.expect(properties.osm_type).to.be.oneOf(['N', 'W', 'R']);",
+              "    pm.expect(properties.osm_id).to.be.a('number');",
+              "    pm.expect(geometry.type).to.eql('Point');",
+              "    pm.expect(geometry.coordinates[0]).to.be.within(76.80, 77.05);",
+              "    pm.expect(geometry.coordinates[1]).to.be.within(43.15, 43.36);",
+              "  });",
+              "});",
+              "const place = result.features[0].properties;",
+              "pm.collectionVariables.set('originPlaceKey', place.osm_type + ':' + place.osm_id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Catalogue | search Satpayev",
+      "request": {
+        "method": "GET",
+        "url": "{{catalogueOrigin}}/api/?q=Satpayev&bbox=76.80%2C43.15%2C77.05%2C43.36&limit=5"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP status', () => pm.expect([200]).to.include(pm.response.code));",
+              "const result = pm.response.json();",
+              "pm.test('GeoJSON with Almaty coordinates and typed OSM identifiers', () => {",
+              "  pm.expect(result.type).to.eql('FeatureCollection');",
+              "  pm.expect(result.features).to.have.length.within(1, 5);",
+              "  result.features.forEach(({properties, geometry}) => {",
+              "    pm.expect(properties.osm_type).to.be.oneOf(['N', 'W', 'R']);",
+              "    pm.expect(properties.osm_id).to.be.a('number');",
+              "    pm.expect(geometry.type).to.eql('Point');",
+              "    pm.expect(geometry.coordinates[0]).to.be.within(76.80, 77.05);",
+              "    pm.expect(geometry.coordinates[1]).to.be.within(43.15, 43.36);",
+              "  });",
+              "});",
+              "const place = result.features[0].properties;",
+              "pm.collectionVariables.set('destinationPlaceKey', place.osm_type + ':' + place.osm_id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CRUD | list plans",
+      "request": {
+        "method": "GET",
+        "url": "{{crudOrigin}}/commute-plans"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP status', () => pm.expect([200]).to.include(pm.response.code));",
+              "pm.test('Response is a collection', () => pm.expect(pm.response.json()).to.be.an('array'));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CRUD | create plan",
+      "request": {
+        "method": "POST",
+        "url": "{{crudOrigin}}/commute-plans",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"originPlaceKey\": \"{{originPlaceKey}}\",\n  \"destinationPlaceKey\": \"{{destinationPlaceKey}}\",\n  \"originSearch\": \"Abay\",\n  \"destinationSearch\": \"Satpayev\",\n  \"startDate\": \"2027-01-11\",\n  \"weekdays\": [\n    1,\n    3,\n    5\n  ],\n  \"arrivalTime\": \"08:30\",\n  \"maxWalkMinutes\": 12,\n  \"note\": null,\n  \"tripType\": \"study\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP status', () => pm.expect([201]).to.include(pm.response.code));",
+              "const created = pm.response.json();",
+              "pm.test('Created plan links two verified OSM places', () => {",
+              "  pm.expect(created.id).to.be.a('string').and.not.empty;",
+              "  pm.expect(created.originPlaceKey).to.eql(pm.collectionVariables.get('originPlaceKey'));",
+              "  pm.expect(created.destinationPlaceKey).to.eql(pm.collectionVariables.get('destinationPlaceKey'));",
+              "  pm.expect(created.tripType).to.eql('study');",
+              "  pm.expect(created.note).to.eql(null);",
+              "});",
+              "pm.collectionVariables.set('commuteId', created.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CRUD | read plan",
+      "request": {
+        "method": "GET",
+        "url": "{{crudOrigin}}/commute-plans/{{commuteId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP status', () => pm.expect([200]).to.include(pm.response.code));",
+              "pm.test('Returned saved plan', () => {",
+              "  const plan = pm.response.json();",
+              "  pm.expect(plan.id).to.eql(pm.collectionVariables.get('commuteId'));",
+              "  pm.expect(plan.weekdays).to.eql([1, 3, 5]);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CRUD | update plan",
+      "request": {
+        "method": "PUT",
+        "url": "{{crudOrigin}}/commute-plans/{{commuteId}}",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"originPlaceKey\": \"{{originPlaceKey}}\",\n  \"destinationPlaceKey\": \"{{destinationPlaceKey}}\",\n  \"originSearch\": \"Abay\",\n  \"destinationSearch\": \"Satpayev\",\n  \"startDate\": \"2027-01-11\",\n  \"weekdays\": [\n    2,\n    4\n  ],\n  \"arrivalTime\": \"09:00\",\n  \"maxWalkMinutes\": 12,\n  \"note\": null,\n  \"tripType\": \"work\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP status', () => pm.expect([200]).to.include(pm.response.code));",
+              "pm.test('Updated schedule returned by server', () => {",
+              "  const plan = pm.response.json();",
+              "  pm.expect(plan.id).to.eql(pm.collectionVariables.get('commuteId'));",
+              "  pm.expect(plan.arrivalTime).to.eql('09:00');",
+              "  pm.expect(plan.weekdays).to.eql([2, 4]);",
+              "  pm.expect(plan.tripType).to.eql('work');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CRUD | read updated plan",
+      "request": {
+        "method": "GET",
+        "url": "{{crudOrigin}}/commute-plans/{{commuteId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP status', () => pm.expect([200]).to.include(pm.response.code));",
+              "pm.test('Update persisted', () => { const plan = pm.response.json(); pm.expect(plan.arrivalTime).to.eql('09:00'); pm.expect(plan.tripType).to.eql('work'); });"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CRUD | delete plan",
+      "request": {
+        "method": "DELETE",
+        "url": "{{crudOrigin}}/commute-plans/{{commuteId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP status', () => pm.expect([200, 204]).to.include(pm.response.code));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "CRUD | read deleted plan",
+      "request": {
+        "method": "GET",
+        "url": "{{crudOrigin}}/commute-plans/{{commuteId}}"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP status', () => pm.expect([404]).to.include(pm.response.code));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

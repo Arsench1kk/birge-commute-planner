@@ -1,0 +1,66 @@
+newman
+
+BIRGE Commute Planner | Proposal API checks
+
+→ Catalogue | search Abay
+  GET https://photon.komoot.io/api/?q=Abay&bbox=76.80%2C43.15%2C77.05%2C43.36&limit=5 [200 OK, 839B, 963ms]
+  ✓  HTTP status
+  ✓  GeoJSON with Almaty coordinates and typed OSM identifiers
+
+→ Catalogue | search Satpayev
+  GET https://photon.komoot.io/api/?q=Satpayev&bbox=76.80%2C43.15%2C77.05%2C43.36&limit=5 [200 OK, 1.63kB, 706ms]
+  ✓  HTTP status
+  ✓  GeoJSON with Almaty coordinates and typed OSM identifiers
+
+→ CRUD | list plans
+  GET http://127.0.0.1:3010/commute-plans [200 OK, 364B, 10ms]
+  ✓  HTTP status
+  ✓  Response is a collection
+
+→ CRUD | create plan
+  POST http://127.0.0.1:3010/commute-plans [201 Created, 694B, 4ms]
+  ✓  HTTP status
+  ✓  Created plan links two verified OSM places
+
+→ CRUD | read plan
+  GET http://127.0.0.1:3010/commute-plans/mgfzv1OOYNY [200 OK, 689B, 7ms]
+  ✓  HTTP status
+  ✓  Returned saved plan
+
+→ CRUD | update plan
+  PUT http://127.0.0.1:3010/commute-plans/mgfzv1OOYNY [200 OK, 681B, 3ms]
+  ✓  HTTP status
+  ✓  Updated schedule returned by server
+
+→ CRUD | read updated plan
+  GET http://127.0.0.1:3010/commute-plans/mgfzv1OOYNY [200 OK, 681B, 5ms]
+  ✓  HTTP status
+  ✓  Update persisted
+
+→ CRUD | delete plan
+  DELETE http://127.0.0.1:3010/commute-plans/mgfzv1OOYNY [200 OK, 681B, 6ms]
+  ✓  HTTP status
+
+→ CRUD | read deleted plan
+  GET http://127.0.0.1:3010/commute-plans/mgfzv1OOYNY [404 Not Found, 397B, 4ms]
+  ✓  HTTP status
+
+┌─────────────────────────┬────────────────────┬───────────────────┐
+│                         │           executed │            failed │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│              iterations │                  1 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│                requests │                  9 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│            test-scripts │                  9 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│      prerequest-scripts │                  0 │                 0 │
+├─────────────────────────┼────────────────────┼───────────────────┤
+│              assertions │                 16 │                 0 │
+├─────────────────────────┴────────────────────┴───────────────────┤
+│ total run duration: 4.5s                                         │
+├──────────────────────────────────────────────────────────────────┤
+│ total data received: 3.59kB (approx)                             │
+├──────────────────────────────────────────────────────────────────┤
+│ average response time: 189ms [min: 3ms, max: 963ms, s.d.: 349ms] │
+└──────────────────────────────────────────────────────────────────┘
