@@ -1,20 +1,32 @@
-# Author and ownership
+# Team
 
-| Area | Owner |
-| --- | --- |
-| Locations, catalogue models, state, UI, tests | Arsench1kk |
-| Commutes, forms, weekly schedule, state, UI, tests | Arsench1kk |
-| Account, session, preferences, camera, UI, tests | Arsench1kk |
-| Shared API, storage, theme, environment, navigation and tests | Arsench1kk |
-| Documentation, signing, verification and release | Arsench1kk |
+## Owners
+
+Arsench1kk and Ulykbek228 plan to submit as a pair. The table is a proposed split for upcoming work and the defence, pending agreement between the two members. The existing baseline commits are attributed to Arsench1kk.
+
+| Area | Proposed owner | Proposed reviewer |
+| --- | --- | --- |
+| Locations, `lib/features/locations/` and `test/features/locations/` | Arsench1kk | Ulykbek228 |
+| Commutes, `lib/features/commutes/` and `test/features/commutes/` | Ulykbek228 | Arsench1kk |
+| Account, `lib/features/account/` and `test/features/account/` | Ulykbek228 | Arsench1kk |
+| HTTP and errors, `lib/core/api/` and `test/core/api/` | Arsench1kk | Ulykbek228 |
+| Durable storage, `lib/core/storage/` and `test/core/storage/` | Ulykbek228 | Arsench1kk |
+| Shared UI and navigation, `lib/core/ui/` and `test/core/ui/` | Arsench1kk | Ulykbek228 |
+| App entry point and environment, `lib/main.dart`, `lib/core/env.dart` and `env/` | Arsench1kk | Ulykbek228 |
+| Mock CRUD service and Postman collection | Ulykbek228 | Arsench1kk |
+| Signing, verification and GitHub Releases | Arsench1kk | Ulykbek228 |
 
 ## Workflow
 
-The instructor approved individual work and defence. Changes are tracked as real commits under the student's configured identity. The student reviews and rehearses the implemented flow. Pair review and partner approval in R2 are inapplicable.
+Use one GitHub repository and `feature/<name>` branches. The reviewer leaves at least one comment per PR that changed something, approves after checking the changes and merges to `main`. Keep genuine commit authorship visible in the merge history. On defence day, each person demonstrates their feature, works independently offline and explains a decision in the other member's area.
+
+The [shared GitHub repository](https://github.com/Arsench1kk/birge-commute-planner) is public. GitHub sent Ulykbek228 a collaborator invitation with write access. Ulykbek228 needs to accept it before working in the shared repository.
+
+The two baseline commits predate the switch to a pair. Confirm with the instructor how they count toward R2 and obtain approval for the change of format.
 
 ## Contributions
 
-The repository has one human owner. Record actual Git history for the defence. The two-person 35% split in R3 and the two-person ownership clauses in R1/F1 are inapplicable. The ownership and meaningful history requirements apply.
+R3 requires each member to account for at least 35% of the commits. Use your own name and email and write messages that describe substantive changes. Paste the actual `git shortlog -sn HEAD` output here on defence day. The baseline currently has two commits under Arsench1kk. Ulykbek228 has joined the planned team and their contributions will be recorded as they land.
 
 ## Decisions
 

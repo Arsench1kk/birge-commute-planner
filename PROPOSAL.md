@@ -1,6 +1,6 @@
 # BIRGE Commute Planner — Final Project Proposal
 
-**Status.** Topic and individual submission approved by the instructor, as confirmed by Arsench1kk on 5 December 2026. AI is permitted during development.
+**Status.** The instructor approved the topic. Arsench1kk now plans to submit with Ulykbek228. Instructor approval of the updated submission format is pending. AI is permitted during development.
 
 **User and purpose.** A student who commutes across Almaty can find departure and destination points and save a weekly travel plan with their usual arrival time.
 
@@ -22,6 +22,6 @@
 
 **Storage and device.** Secure storage holds the demo token. Preferences hold theme, catalogue filter and photo filename. Documents holds the last catalogue response and profile photo. Camera permission is requested when the user taps the photo action.
 
-**Ownership and demo.** Arsench1kk owns and defends all three features, shared code, tests and release. The demo covers search, plan CRUD, weekly view and session recovery. See [TEAM.md](TEAM.md).
+**Ownership and demo.** Under the proposed split, Arsench1kk demonstrates location search and place selection. Ulykbek228 demonstrates plan CRUD, the weekly view and session recovery. Each participant prepares their own feature and one decision from the other participant's work. See [TEAM.md](TEAM.md).
 
 **Risks.** The public catalogue can be sparse or unavailable, so the app handles missing names and caches the last results. Deterministic fakes cover the exam demo. The release requires a reachable HTTPS CRUD host for the mobile-data check.

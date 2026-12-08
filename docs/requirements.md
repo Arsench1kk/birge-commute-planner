@@ -1,14 +1,14 @@
 # Requirements and evidence
 
-The individual submission owner is Arsench1kk. See the [compliance matrix](compliance.md) for course criteria and the [verification report](verification.md) for check outputs.
+Arsench1kk and Ulykbek228 plan to submit as a pair. See [TEAM.md](../TEAM.md) for the proposed split, the [compliance matrix](compliance.md) for course criteria and the [verification report](verification.md) for check outputs.
 
 ## Lab 02
 
 | ID | Status | Component | Evidence or remaining check |
 | --- | --- | --- | --- |
-| R1 | verified | TEAM.md | TEAM.md names Arsench1kk as owner of all three features, shared code, tests and release. Second owner/reviewer clauses are N/A for the approved solo format. |
-| R2 | not applicable | GitHub Pull Requests | Instructor-approved individual submission. Partner PR review and partner approval do not apply; no fictitious reviews were created. |
-| R3 | verified | git shortlog -sn, git log | Genuine implementation commits use the configured solo identity. The pair-contribution percentage is N/A. |
+| R1 | partial | TEAM.md | Both members must confirm the proposed owners and reviewers. |
+| R2 | blocked on external evidence | GitHub Pull Requests | The shared repository is public. Actual partner reviews are pending. Confirm how the two baseline commits count toward R2. |
+| R3 | partial | git shortlog -sn, git log | The baseline shortlog shows two commits by Arsench1kk. The final shortlog must reflect substantive work by both members, with at least 35% each. |
 | R4 | implemented / partial evidence | CHANGELOG.md, GitHub Releases | CHANGELOG matches both prepared local APK versions. Published release page comparison is pending. |
 | R5 | verified | lib/core/api/api_client.dart, test/core/api/api_client_test.dart | ApiClient status, JSON, socket and ten-second timeout covered by API tests. HTTPS is default; the debug mock exception is limited to loopback or Android host alias. |
 | R6 | verified | lib/core/api/api_exception.dart, api_message.dart | Sealed exception parts and exhaustive apiMessage switch compile under the analyzer. |
@@ -50,13 +50,13 @@ The individual submission owner is Arsench1kk. See the [compliance matrix](compl
 | R42 | verified | Android/iOS, будущие бренд-ассеты | Built app contains native BIRGE brand icon and splash, camera and internet declarations. iOS Xcode configuration contains a camera usage string. |
 | R43 | blocked on external evidence | Release builds, архив символов, устройство | Signed split obfuscated ARM64 files and symbols are local. Physical Android and mobile-data installation are pending. |
 | R44 | blocked on external evidence | GitHub Releases, README checklist | Local v1.0.0 and v1.1.0 assets are prepared. Actual GitHub Releases and official fourteen-box wording are pending. |
-| R45 | verified | README.md | README contains four screenshots, real/fake run commands, five architecture lines, actual test count, solo ownership and eleven attributed decisions. |
+| R45 | partial | README.md | Run instructions, screenshots, architecture, test count and decisions are recorded. Confirm the proposed team table. |
 
 ## Final Project
 
 | ID | Status | Component | Evidence or remaining check |
 | --- | --- | --- | --- |
-| F1 | verified | lib/features, test/features, TEAM.md | Three feature directories with models, repositories, notifiers, widgets and tests. All are owned by Arsench1kk. |
+| F1 | partial | lib/features, test/features, TEAM.md | All three features have the required layers and tests. Confirm the proposed single owner for each. |
 | F2 | verified | RouteNames, первый вход и все screens | All nine screens have a reachable route or shell tab. In-session catalogue and form lead to creation; empty Home/My Commutes offer a new plan. |
 | F3 | verified | Account, SecureStore, auth gate | Auth tests cover initial validation, restored session and removal after 401. |
 | F4 | verified | LocationsNotifier, Photon q и bbox | Photon server-side query was verified; widget/notifier tests cover the debounce and superseded response. |
@@ -73,4 +73,4 @@ The individual submission owner is Arsench1kk. See the [compliance matrix](compl
 | F15 | blocked on external evidence | GitHub Releases, CHANGELOG.md, pubspec.yaml | Both genuine local signed versioned APKs exist. Week-15 milestone sign-off and published GitHub release pages are unverified. |
 | F16 | implemented / partial evidence | APK, подпись, символы, release checklist | Local signed split APKs, icons, splash and symbols are ready. Some official fourteen checklist proofs remain external. |
 | F17 | blocked on external evidence | Телефон и docs/screenshot_about_release.png | The installed Android emulator release shows 1.1.0 (2), release, defence and catalogue host. Physical handset and mobile-data check are pending. |
-| F18 | verified | README.md, четыре скриншота, запись около двух минут | README includes four Android screenshots, reproducible commands, architecture, test count, authorship and decisions. The 1:45 main-flow recording was captured on a signed v1.1.0 build. |
+| F18 | partial | README.md, четыре скриншота, запись около двух минут | README and the 1:45 main-flow recording are ready. Confirm the proposed team table. |

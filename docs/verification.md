@@ -1,6 +1,6 @@
 # Verification report
 
-The instructor approved the topic and individual assessment. Team-only review and contributor-balance criteria are listed in [TEAM.md](../TEAM.md). The [compliance matrix](compliance.md) and [evidence tracker](requirements.md) cover all 63 IDs.
+The checks below were recorded on the local baseline before the planned switch to a pair. The instructor approved the topic. Pair-format confirmation, ownership agreement, partner review and contribution evidence are tracked in [TEAM.md](../TEAM.md). The [compliance matrix](compliance.md) and [evidence tracker](requirements.md) cover all 63 IDs.
 
 ## Live API evidence
 
@@ -10,7 +10,7 @@ The default Dart user agent received 403 from Photon during Android verification
 
 ## Release boundaries
 
-The Android tests use an emulator and synthetic data. Defence APKs are signed local artifacts. The online release path requires a reachable HTTPS CRUD origin. R43 and F17 require a physical Android and a mobile-data check. GitHub publication and the instructor's official fourteen checklist items remain separate.
+The Android tests use an emulator and synthetic data. Defence APKs are signed local artifacts. The online release path requires a reachable HTTPS CRUD origin. R43 and F17 require a physical Android and a mobile-data check. Publication of the APKs in GitHub Releases and the instructor's official fourteen checklist items are pending.
 
 ## Final Flutter checks
 
@@ -25,12 +25,13 @@ The Android tests use an emulator and synthetic data. Defence APKs are signed lo
 
 ## Audit boundary
 
-The public icon, source, native assets and test outputs are ready in the local Git repository. Two local signed ARM64 artifacts exist. v1.0.0 was built during milestone development before the source repository's initial commit. Its APK and symbols are the retained milestone artifacts. A GitHub tag that points to an exact v1.0.0 source revision has not been established.
+The source, native assets and test evidence are published in the [submission repository](https://github.com/Arsench1kk/birge-commute-planner). Two local signed ARM64 artifacts exist. v1.0.0 was built during milestone development before the source repository's initial commit. Its APK and symbols are the retained milestone artifacts. A GitHub tag that points to an exact v1.0.0 source revision has not been established.
 
 The OpenStreetMap action handed off the expected node URL to the Android WebView handler. The handler displayed a DNS error while loading the remote page. The app-level hand-off and URL are observable. Rendering the external page requires network access in that handler.
 
 ## Before defence
 
+- Confirm the pair format with the instructor and the ownership split with both members. Record actual PR reviews and the final contribution breakdown.
 - Provide or configure a dedicated HTTPS mock origin with the verified `/commute-plans` contract.
 - Install the online release APK on physical Android and use mobile data. Physical Android proof can be recorded on a borrowed device.
 - Publish both releases from the submission repository under the approved channel. The local build timestamp records preparation, without a claim of timely week-15 sign-off.

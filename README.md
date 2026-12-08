@@ -44,11 +44,14 @@ The final run passed 39 tests in 9.67 seconds. Static analysis, formatting and t
 
 [Recorded demo from the signed Android APK](docs/main-flow.mp4) · [Verification report](docs/verification.md) · [63-row audit](docs/compliance.md) · [Postman collection](docs/birge-commute.postman_collection.json) · [Newman run](docs/newman-run.txt) · [Package decisions](docs/packages.md)
 
-## Author
+## Team
 
-| Student | Ownership | Format |
-| --- | --- | --- |
-| Arsench1kk | Locations, Commutes, Account, shared code, verification, documentation and release | Individual |
+| Student | Proposed ownership |
+| --- | --- |
+| Arsench1kk | Locations, shared API and UI, app configuration and release |
+| Ulykbek228 | Commutes, Account, shared storage and mock CRUD service |
+
+The initial implementation and verification are attributed to Arsench1kk in the local Git history. The ownership split is proposed for the pair's remaining work and defence.
 
 [Proposal](PROPOSAL.md) · [Ownership and workflow](TEAM.md) · [Defence guide in Russian](docs/defence/01_project_overview.md)
 

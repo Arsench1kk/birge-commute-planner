@@ -1,16 +1,16 @@
 # Compliance matrix — final implementation
 
-Individual format and topic confirmed by the instructor through Arsench1kk. **Verified** means there is implementation and a recorded check. **Partial** means evidence is limited to implementation, automated tests or a subset of the required run. **External** means submission evidence needs the student's device, account or instructor. **N/A** is only for a pair-only requirement.
+The instructor approved the topic. Arsench1kk and Ulykbek228 plan to submit as a pair, pending instructor confirmation of the format change. **Verified** means there is implementation and a recorded check. **Partial** means only part of the requirement has evidence. **External** means evidence requires the team, a device, an account or the instructor.
 
-Primary evidence: [verification report](verification.md), [Flutter test output](flutter-tests.txt), [Postman Newman](newman-run.txt), [Android signatures](signed-v1.1.0.txt). The student owns the applicable parts of every row.
+Technical evidence comes from the verified local baseline. The Owner column records responsibility for that evidence, except for R1–R3 and F1, which are tracked by the pair. See the [proposed ownership table](../TEAM.md), [verification report](verification.md), [Flutter test output](flutter-tests.txt), [Postman Newman](newman-run.txt) and [Android signatures](signed-v1.1.0.txt).
 
 ## Lab 02 requirements inherited by the final project
 
 | ID | Requirement | Implementation and acceptance evidence | Owner | Status |
 | --- | --- | --- | --- | --- |
-| R1 | TEAM.md, four sections, feature and folder owners | TEAM.md names Arsench1kk as owner of all three features, shared code, tests and release. Second owner/reviewer clauses are N/A for the approved solo format. | Arsench1kk | Verified |
-| R2 | Peer-reviewed PRs to main | Instructor-approved individual submission. Partner PR review and partner approval do not apply; no fictitious reviews were created. | Arsench1kk | N/A |
-| R3 | Commit balance and meaningful messages | Genuine implementation commits use the configured solo identity. The pair-contribution percentage is N/A. | Arsench1kk | Verified |
+| R1 | TEAM.md, four sections, feature and folder owners | TEAM.md lists a proposed owner and reviewer for all three features and shared areas. Both must agree to the split. | Arsench1kk, Ulykbek228 | Partial |
+| R2 | Peer-reviewed PRs to main | The shared repository is public and a collaborator invitation was sent. Actual partner reviews are pending. Confirm with the instructor how the two baseline commits count. | Arsench1kk, Ulykbek228 | External |
+| R3 | Commit balance and meaningful messages | Local shortlog shows two genuine commits by Arsench1kk. Each member needs at least 35% in the final shortlog through substantive work. | Arsench1kk, Ulykbek228 | Partial |
 | R4 | Changelog matches releases | CHANGELOG matches both prepared local APK versions. Published release page comparison is pending. | Arsench1kk | Partial |
 | R5 | One ApiClient type, HTTPS, timeout, status mapping, safe decode | ApiClient status, JSON, socket and ten-second timeout covered by API tests. HTTPS is default; the debug mock exception is limited to loopback or Android host alias. | Arsench1kk | Verified |
 | R6 | Sealed errors and exhaustive UI mapping | Sealed exception parts and exhaustive apiMessage switch compile under the analyzer. | Arsench1kk | Verified |
@@ -52,13 +52,13 @@ Primary evidence: [verification report](verification.md), [Flutter test output](
 | R42 | Adaptive icon and Android 12 splash | Built app contains native BIRGE brand icon and splash, camera and internet declarations. iOS Xcode configuration contains a camera usage string. | Arsench1kk | Verified |
 | R43 | Split obfuscated APK, versioned symbols, real device | Signed split obfuscated ARM64 files and symbols are local. Physical Android and mobile-data installation are pending. | Arsench1kk | External |
 | R44 | Two GitHub Releases and fourteen checks | Local v1.0.0 and v1.1.0 assets are prepared. Actual GitHub Releases and official fourteen-box wording are pending. | Arsench1kk | External |
-| R45 | Complete README with decisions | README contains four screenshots, real/fake run commands, five architecture lines, actual test count, solo ownership and eleven attributed decisions. | Arsench1kk | Verified |
+| R45 | Complete README with decisions | README contains four screenshots, real/fake run commands, five architecture lines, actual test count, both GitHub handles and eleven attributed decisions. Confirm the proposed team split. | Arsench1kk | Partial |
 
 ## Final Project additions
 
 | ID | Requirement | Implementation and acceptance evidence | Owner | Status |
 | --- | --- | --- | --- | --- |
-| F1 | Three end-to-end features with owners | Three feature directories with models, repositories, notifiers, widgets and tests. All are owned by Arsench1kk. | Arsench1kk | Verified |
+| F1 | Three end-to-end features with owners | Three feature directories with models, repositories, notifiers, widgets and tests. TEAM.md proposes exactly one owner for each feature, pending agreement. | Arsench1kk, Ulykbek228 | Partial |
 | F2 | Seven or more reachable screens | All nine screens have a reachable route or shell tab. In-session catalogue and form lead to creation; empty Home/My Commutes offer a new plan. | Arsench1kk | Verified |
 | F3 | Full auth gate and 401 | Auth tests cover initial validation, restored session and removal after 401. | Arsench1kk | Verified |
 | F4 | Server-side pagination or debounced search | Photon server-side query was verified; widget/notifier tests cover the debounce and superseded response. | Arsench1kk | Verified |
@@ -75,11 +75,11 @@ Primary evidence: [verification report](verification.md), [Flutter test output](
 | F15 | Milestone and final release | Both genuine local signed versioned APKs exist. Week-15 milestone sign-off and published GitHub release pages are unverified. | Arsench1kk | External |
 | F16 | Signed release identity, symbols and checklist | Local signed split APKs, icons, splash and symbols are ready. Some official fourteen checklist proofs remain external. | Arsench1kk | Partial |
 | F17 | Real Android and release About screenshot | The installed Android emulator release shows 1.1.0 (2), release, defence and catalogue host. Physical handset and mobile-data check are pending. | Arsench1kk | External |
-| F18 | Standalone README plus two-minute walkthrough | README includes four Android screenshots, reproducible commands, architecture, test count, authorship and decisions. The 1:45 main-flow recording was captured on a signed v1.1.0 build. | Arsench1kk | Verified |
+| F18 | Standalone README plus two-minute walkthrough | README includes four Android screenshots, reproducible commands, architecture, test count and decisions. The 1:45 recording shows the signed v1.1.0 build. Confirm the proposed team table. | Arsench1kk | Partial |
 
-## Individual submission and external acceptance
+## Pair submission and external acceptance
 
-- R2 partner review and the second-participant parts of R1/R3/F1 are inapplicable. Technical criteria and the obligation to explain all features still apply.
-- The topic and use of AI during development were approved. For the defence prepare to change or debug the code independently and offline.
+- Confirm the pair format with the instructor and the proposed feature split with both members. Record partner-reviewed PRs and the actual contribution split as the work lands.
+- The topic and use of AI during development were approved. Each member prepares to change or debug the code independently and offline and explain one decision from the partner's area.
 - Newman PNGs were generated from recorded responses. If the instructor requires the Postman Desktop interface, capture the two API results there.
-- Obtain a permanent HTTPS CRUD origin, the official fourteen checklist items, physical Android/mobile-data evidence and actual GitHub publication.
+- Obtain a permanent HTTPS CRUD origin, the official fourteen checklist items and physical Android/mobile-data evidence. Publish the two APK versions as GitHub Releases.
