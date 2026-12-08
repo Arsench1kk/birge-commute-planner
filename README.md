@@ -4,6 +4,10 @@ A student or worker in Almaty can find two places, save a recurring commute and 
 
 <img src="docs/catalogue.png" alt="Live catalogue" width="220"> <img src="docs/form.png" alt="Commute form" width="220"> <img src="docs/commutes.png" alt="My Commutes" width="220"> <img src="docs/details.png" alt="The saved commute and its two locations" width="220">
 
+## Android releases
+
+Each release includes a signed ARM64 APK in defence mode and its SHA-256 checksum. [v1.1.0 (latest)](https://github.com/Arsench1kk/birge-commute-planner/releases/tag/v1.1.0) · [v1.0.0 (milestone)](https://github.com/Arsench1kk/birge-commute-planner/releases/tag/v1.0.0)
+
 ## Run
 
 Use Flutter 3.47.2 and Dart 3.13.2.

@@ -11,7 +11,7 @@ Technical evidence comes from the verified local baseline. The Owner column reco
 | R1 | TEAM.md, four sections, feature and folder owners | TEAM.md lists a proposed owner and reviewer for all three features and shared areas. Both must agree to the split. | Arsench1kk, Ulykbek228 | Partial |
 | R2 | Peer-reviewed PRs to main | The shared repository is public and a collaborator invitation was sent. Actual partner reviews are pending. Confirm with the instructor how the two baseline commits count. | Arsench1kk, Ulykbek228 | External |
 | R3 | Commit balance and meaningful messages | Local shortlog shows two genuine commits by Arsench1kk. Each member needs at least 35% in the final shortlog through substantive work. | Arsench1kk, Ulykbek228 | Partial |
-| R4 | Changelog matches releases | CHANGELOG matches both prepared local APK versions. Published release page comparison is pending. | Arsench1kk | Partial |
+| R4 | Changelog matches releases | Both public release pages use the matching CHANGELOG entries and carry the corresponding signed APK versions. | Arsench1kk | Verified |
 | R5 | One ApiClient type, HTTPS, timeout, status mapping, safe decode | ApiClient status, JSON, socket and ten-second timeout covered by API tests. HTTPS is default; the debug mock exception is limited to loopback or Android host alias. | Arsench1kk | Verified |
 | R6 | Sealed errors and exhaustive UI mapping | Sealed exception parts and exhaustive apiMessage switch compile under the analyzer. | Arsench1kk | Verified |
 | R7 | Interface, HTTP and fail-on-demand fake per resource | Location/commute interfaces, deterministic error-injectable fakes and HTTP repositories exist. Account uses explicit demo login and real device storage in both runtime modes. | Arsench1kk | Verified |
@@ -50,8 +50,8 @@ Technical evidence comes from the verified local baseline. The Owner column reco
 | R40 | Signed with own key, public certificate evidence | Both local APK signatures verified with an existing owner-controlled course upload certificate. A new dedicated key and external backup are pending if required by the instructor. | Arsench1kk | Partial |
 | R41 | One Env, production preset, About | Env contains dart-define flags. env/prod.json and installed About expose metadata; release has no developer host switch. | Arsench1kk | Verified |
 | R42 | Adaptive icon and Android 12 splash | Built app contains native BIRGE brand icon and splash, camera and internet declarations. iOS Xcode configuration contains a camera usage string. | Arsench1kk | Verified |
-| R43 | Split obfuscated APK, versioned symbols, real device | Signed split obfuscated ARM64 files and symbols are local. Physical Android and mobile-data installation are pending. | Arsench1kk | External |
-| R44 | Two GitHub Releases and fourteen checks | Local v1.0.0 and v1.1.0 assets are prepared. Actual GitHub Releases and official fourteen-box wording are pending. | Arsench1kk | External |
+| R43 | Split obfuscated APK, versioned symbols, real device | Signed split obfuscated ARM64 APKs are published and matching symbols are archived locally. Physical Android and mobile-data installation are pending. | Arsench1kk | External |
+| R44 | Two GitHub Releases and fourteen checks | v1.0.0 and v1.1.0 are public with their signed ARM64 APKs. Official fourteen-box wording and proofs are pending. | Arsench1kk | Partial |
 | R45 | Complete README with decisions | README contains four screenshots, real/fake run commands, five architecture lines, actual test count, both GitHub handles and eleven attributed decisions. Confirm the proposed team split. | Arsench1kk | Partial |
 
 ## Final Project additions
@@ -72,8 +72,8 @@ Technical evidence comes from the verified local baseline. The Owner column reco
 | F12 | Fifteen timed offline tests, feature widgets and gate | All 39 tests pass in 9.67 seconds including widget tests for the three features and auth gate. | Arsench1kk | Verified |
 | F13 | Formatting, lint and structure | Clean format, analyzer, layer check and source audit. Smoke tests exercise debug state transitions. | Arsench1kk | Verified |
 | F14 | 10–15 decisions with owner and rejected alternative | Eleven owner-attributed decisions and rejected alternatives in docs/decisions.md and README. | Arsench1kk | Verified |
-| F15 | Milestone and final release | Both genuine local signed versioned APKs exist. Week-15 milestone sign-off and published GitHub release pages are unverified. | Arsench1kk | External |
-| F16 | Signed release identity, symbols and checklist | Local signed split APKs, icons, splash and symbols are ready. Some official fourteen checklist proofs remain external. | Arsench1kk | Partial |
+| F15 | Milestone and final release | Both release pages carry the signed versioned APKs and changelog entries. v1.0.0 predates Git history, so its tag references the earliest available source snapshot. Week-15 milestone sign-off remains unverified. | Arsench1kk | Partial |
+| F16 | Signed release identity, symbols and checklist | Signed split APKs are published, including the app identity, icons and splash. Symbols are archived locally by version. Some official fourteen checklist proofs remain external. | Arsench1kk | Partial |
 | F17 | Real Android and release About screenshot | The installed Android emulator release shows 1.1.0 (2), release, defence and catalogue host. Physical handset and mobile-data check are pending. | Arsench1kk | External |
 | F18 | Standalone README plus two-minute walkthrough | README includes four Android screenshots, reproducible commands, architecture, test count and decisions. The 1:45 recording shows the signed v1.1.0 build. Confirm the proposed team table. | Arsench1kk | Partial |
 
@@ -82,4 +82,4 @@ Technical evidence comes from the verified local baseline. The Owner column reco
 - Confirm the pair format with the instructor and the proposed feature split with both members. Record partner-reviewed PRs and the actual contribution split as the work lands.
 - The topic and use of AI during development were approved. Each member prepares to change or debug the code independently and offline and explain one decision from the partner's area.
 - Newman PNGs were generated from recorded responses. If the instructor requires the Postman Desktop interface, capture the two API results there.
-- Obtain a permanent HTTPS CRUD origin, the official fourteen checklist items and physical Android/mobile-data evidence. Publish the two APK versions as GitHub Releases.
+- Obtain a permanent HTTPS CRUD origin, the official fourteen checklist items and physical Android/mobile-data evidence.
