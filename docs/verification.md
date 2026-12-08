@@ -1,6 +1,6 @@
 # Verification report
 
-The instructor approved the topic and individual assessment. Team-only review and contributor-balance criteria are listed in [TEAM.md](../TEAM.md). The [compliance matrix](compliance.md) and [evidence tracker](requirements.md) cover all 63 IDs.
+The checks below were recorded on the local baseline before the planned switch to a pair. The instructor approved the topic. Pair-format confirmation, ownership agreement, partner review and contribution evidence are tracked in [TEAM.md](../TEAM.md). The [compliance matrix](compliance.md) and [evidence tracker](requirements.md) cover all 63 IDs.
 
 ## Live API evidence
 
@@ -10,7 +10,16 @@ The default Dart user agent received 403 from Photon during Android verification
 
 ## Release boundaries
 
-The Android tests use an emulator and synthetic data. Defence APKs are signed local artifacts. The online release path requires a reachable HTTPS CRUD origin. R43 and F17 require a physical Android and a mobile-data check. GitHub publication and the instructor's official fourteen checklist items remain separate.
+The Android tests use an emulator and synthetic data. The signed defence APKs are public and run with deterministic fakes. The online release path requires a reachable HTTPS CRUD origin. R43 and F17 require a physical Android and a mobile-data check. The instructor's official fourteen checklist items are pending.
+
+## Published Android APKs
+
+| Release | Build | ABI | Git tag target |
+| --- | --- | --- | --- |
+| [v1.0.0](https://github.com/Arsench1kk/birge-commute-planner/releases/tag/v1.0.0) | 1 | arm64-v8a | `91c7d22`, the earliest available source snapshot |
+| [v1.1.0](https://github.com/Arsench1kk/birge-commute-planner/releases/tag/v1.1.0) | 2 | arm64-v8a | `caff6b6`, marked Latest |
+
+The APK manifests and native libraries confirm both build numbers and the ARM64 ABI. GitHub's asset digests match the local files verified by apksigner. Both public downloads also passed a byte-for-byte comparison against those files. Symbols are archived locally by build. [APK SHA-256](android-apk-sha256.txt)
 
 ## Final Flutter checks
 
@@ -25,15 +34,15 @@ The Android tests use an emulator and synthetic data. Defence APKs are signed lo
 
 ## Audit boundary
 
-The public icon, source, native assets and test outputs are ready in the local Git repository. Two local signed ARM64 artifacts exist. v1.0.0 was built during milestone development before the source repository's initial commit. Its APK and symbols are the retained milestone artifacts. A GitHub tag that points to an exact v1.0.0 source revision has not been established.
+The source, native assets and test evidence are published in the [submission repository](https://github.com/Arsench1kk/birge-commute-planner). The v1.0.0 APK was built before the initial Git commit. Its release page discloses that the tag points to the earliest available snapshot, which already has version 1.1.0 in pubspec. The APK and symbols are the original milestone artifacts. The build timestamp records preparation. Week-15 sign-off remains unverified.
 
 The OpenStreetMap action handed off the expected node URL to the Android WebView handler. The handler displayed a DNS error while loading the remote page. The app-level hand-off and URL are observable. Rendering the external page requires network access in that handler.
 
 ## Before defence
 
+- Confirm the pair format with the instructor and the ownership split with both members. Record actual PR reviews and the final contribution breakdown.
 - Provide or configure a dedicated HTTPS mock origin with the verified `/commute-plans` contract.
 - Install the online release APK on physical Android and use mobile data. Physical Android proof can be recorded on a borrowed device.
-- Publish both releases from the submission repository under the approved channel. The local build timestamp records preparation, without a claim of timely week-15 sign-off.
 - Obtain the exact official fourteen checklist items and any required Postman Desktop screenshot for each API.
 - Confirm whether the instructor requires a new app-specific signing key and an off-device backup. The two prepared APKs use the existing course upload key.
 

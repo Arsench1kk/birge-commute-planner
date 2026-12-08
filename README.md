@@ -4,6 +4,10 @@ A student or worker in Almaty can find two places, save a recurring commute and 
 
 <img src="docs/catalogue.png" alt="Live catalogue" width="220"> <img src="docs/form.png" alt="Commute form" width="220"> <img src="docs/commutes.png" alt="My Commutes" width="220"> <img src="docs/details.png" alt="The saved commute and its two locations" width="220">
 
+## Android releases
+
+Each release includes a signed ARM64 APK in defence mode and its SHA-256 checksum. [v1.1.0 (latest)](https://github.com/Arsench1kk/birge-commute-planner/releases/tag/v1.1.0) · [v1.0.0 (milestone)](https://github.com/Arsench1kk/birge-commute-planner/releases/tag/v1.0.0)
+
 ## Run
 
 Use Flutter 3.47.2 and Dart 3.13.2.
@@ -44,11 +48,14 @@ The final run passed 39 tests in 9.67 seconds. Static analysis, formatting and t
 
 [Recorded demo from the signed Android APK](docs/main-flow.mp4) · [Verification report](docs/verification.md) · [63-row audit](docs/compliance.md) · [Postman collection](docs/birge-commute.postman_collection.json) · [Newman run](docs/newman-run.txt) · [Package decisions](docs/packages.md)
 
-## Author
+## Team
 
-| Student | Ownership | Format |
-| --- | --- | --- |
-| Arsench1kk | Locations, Commutes, Account, shared code, verification, documentation and release | Individual |
+| Student | Proposed ownership |
+| --- | --- |
+| Arsench1kk | Locations, shared API and UI, app configuration and release |
+| Ulykbek228 | Commutes, Account, shared storage and mock CRUD service |
+
+The initial implementation and verification are attributed to Arsench1kk in the local Git history. The ownership split is proposed for the pair's remaining work and defence.
 
 [Proposal](PROPOSAL.md) · [Ownership and workflow](TEAM.md) · [Defence guide in Russian](docs/defence/01_project_overview.md)
 
