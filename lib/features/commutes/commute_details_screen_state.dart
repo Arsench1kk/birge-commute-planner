@@ -29,6 +29,13 @@ class _CommuteDetailsScreenState extends State<CommuteDetailsScreen> {
     if (saved != null && mounted) _retry();
   }
 
+  Future<void> _share(CommuteDetails details) async {
+    await Clipboard.setData(ClipboardData(text: details.shareText()));
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+        .showSnackBar(const SnackBar(content: Text('Поездка скопирована')));
+  }
+
   Future<void> _delete() async {
     final confirmed = await showDialog<bool>(
       context: context,
@@ -149,6 +156,12 @@ class _CommuteDetailsScreenState extends State<CommuteDetailsScreen> {
           onPressed: busy ? null : () => _edit(details),
           icon: busy ? const BusyIndicator() : const Icon(Icons.edit_outlined),
           label: const Text('Редактировать'),
+        ),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          onPressed: () => _share(details),
+          icon: const Icon(Icons.copy_outlined),
+          label: const Text('Поделиться текстом'),
         ),
         TextButton(
           onPressed: busy ? null : _delete,
