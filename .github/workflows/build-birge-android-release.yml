@@ -1,0 +1,44 @@
+name: Build BIRGE Android release
+
+on:
+  push:
+    branches: [codex/android-release-build-v1.2.0]
+
+permissions:
+  contents: read
+
+jobs:
+  android:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 22
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 48d429ba3fcbf618703d4589f64c00c8b04740d0
+          persist-credentials: false
+      - name: Install Android build tools
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          "$sdkmanager" --install 'platforms;android-35' 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.2.13676358' 'cmake;3.22.1'
+      - name: Install Flutter
+        run: |
+          curl --fail --silent --show-error --location --retry 3 'https://storage.googleapis.com/flutter_infra_release/releases/stable/linux/flutter_linux_3.47.2-stable.tar.xz' -o "$RUNNER_TEMP/flutter.tar.xz"
+          tar -xf "$RUNNER_TEMP/flutter.tar.xz" -C "$RUNNER_TEMP"
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = d3b14c876900e553bc736ca19295fc09e3853e8e
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Build unsigned release variants
+        run: |
+          flutter pub get --enforce-lockfile
+          sed -i 's/signingConfig = signingConfigs.getByName("upload")/signingConfig = null/' android/app/build.gradle.kts
+          for variant in defence catalogue-preview; do
+            output="$RUNNER_TEMP/birge-apks/$variant"
+            mkdir -p "$output"
+            flutter build apk --no-pub --release --target-platform android-arm64 --split-per-abi --obfuscate --split-debug-info="$output/symbols" --dart-define-from-file="env/$variant.json"
+            cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk "$output/unsigned.apk"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: birge-v1.2.0-unsigned
+          path: ${{ runner.temp }}/birge-apks/
+          retention-days: 1
+          if-no-files-found: error
