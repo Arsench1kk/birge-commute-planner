@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:url_launcher/url_launcher.dart';
 
+import '../../core/ui/open_map.dart';
 import '../../core/ui/route_names.dart';
 import '../commutes/commute_plan.dart';
 import 'place.dart';
@@ -10,27 +9,21 @@ class LocationDetailsScreen extends StatelessWidget {
   const LocationDetailsScreen({
     required this.place,
     required this.picking,
+    this.demo = false,
     super.key,
   });
 
   final Place place;
   final bool picking;
+  final bool demo;
 
-  Future<void> _open(BuildContext context) async {
-    var opened = false;
-    try {
-      opened = await launchUrl(
-        place.mapUri,
-        mode: LaunchMode.externalApplication,
-      );
-    } on PlatformException {
-      // The external browser could not be opened.
-    }
-    if (!opened && context.mounted) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Не удалось открыть карту.')),
-      );
-    }
+  Uri get _mapUri {
+    if (!demo) return place.mapUri;
+    final point = place.geometry;
+    return Uri.https('www.openstreetmap.org', '/', {
+      'mlat': '${point.latitude}',
+      'mlon': '${point.longitude}',
+    }).replace(fragment: 'map=16/${point.latitude}/${point.longitude}');
   }
 
   @override
@@ -46,7 +39,7 @@ class LocationDetailsScreen extends StatelessWidget {
         ),
         const SizedBox(height: 16),
         Text(place.label, style: Theme.of(context).textTheme.headlineMedium),
-        Text([place.city ?? 'Алматы', ?place.street].join(' · ')),
+        Text(place.address),
         const SizedBox(height: 12),
         Text(
           '${place.geometry.latitude.toStringAsFixed(5)}, ${place.geometry.longitude.toStringAsFixed(5)}',
@@ -70,7 +63,7 @@ class LocationDetailsScreen extends StatelessWidget {
           ),
         ),
         TextButton.icon(
-          onPressed: () => _open(context),
+          onPressed: () => openMap(context, _mapUri),
           icon: const Icon(Icons.open_in_new),
           label: const Text('Открыть в OpenStreetMap'),
         ),

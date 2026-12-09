@@ -63,7 +63,18 @@ void main() {
     ]);
     expect(incomplete.origin, isNull);
     expect(incomplete.destination?.key, fixture.destinationPlaceKey);
+    expect(incomplete.directionsUri, isNull);
+    expect(
+      incomplete.returnDraft().plan.destinationPlaceKey,
+      fixture.originPlaceKey,
+    );
     final full = CommuteDetails.join(fixture, FakeLocationsRepository.places);
     expect(full.origin?.label, 'Абай');
+    expect(full.directionsUri?.host, 'www.openstreetmap.org');
+    expect(full.directionsUri?.path, '/directions');
+    expect(
+      full.directionsUri?.queryParameters['route'],
+      '43.24255,76.94845;43.23552,76.89545',
+    );
   });
 }

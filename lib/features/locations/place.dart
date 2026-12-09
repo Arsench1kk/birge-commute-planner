@@ -10,6 +10,7 @@ final class Place {
     this.name,
     this.city,
     this.street,
+    this.houseNumber,
   });
 
   factory Place.fromJson(Json json, {required String query}) {
@@ -36,6 +37,10 @@ final class Place {
       name: readField('properties.name', () => fields['name'] as String?),
       city: readField('properties.city', () => fields['city'] as String?),
       street: readField('properties.street', () => fields['street'] as String?),
+      houseNumber: readField(
+        'properties.housenumber',
+        () => fields['housenumber'] as String?,
+      ),
       query: query,
     );
   }
@@ -47,9 +52,19 @@ final class Place {
   final String? name;
   final String? city;
   final String? street;
+  final String? houseNumber;
 
   String get key => '$osmType:$osmId';
-  String get label => name ?? street ?? 'Точка $key';
+  String? get streetAddress {
+    final streetName = street ?? (houseNumber == null ? null : name);
+    return streetName == null ? null : [streetName, ?houseNumber].join(' ');
+  }
+
+  String get label => name ?? streetAddress ?? 'Точка $key';
+  String get address => [
+    if (streetAddress case final value? when value != label) value,
+    city ?? 'Алматы',
+  ].join(' · ');
 
   Uri get mapUri => Uri.https(
     'www.openstreetmap.org',
@@ -67,6 +82,7 @@ final class Place {
     name: name,
     city: city,
     street: street,
+    houseNumber: houseNumber,
     query: query ?? this.query,
   );
 
@@ -78,6 +94,7 @@ final class Place {
       'name': name,
       'city': city,
       'street': street,
+      'housenumber': houseNumber,
     },
     'geometry': geometry.toJson(),
   };

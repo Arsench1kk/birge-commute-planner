@@ -17,11 +17,16 @@ The Android tests use an emulator and synthetic data. The signed defence APKs ar
 | Release | Build | ABI | Git tag target |
 | --- | --- | --- | --- |
 | [v1.0.0](https://github.com/Arsench1kk/birge-commute-planner/releases/tag/v1.0.0) | 1 | arm64-v8a | `91c7d22`, the earliest available source snapshot |
-| [v1.1.0](https://github.com/Arsench1kk/birge-commute-planner/releases/tag/v1.1.0) | 2 | arm64-v8a | `caff6b6`, marked Latest |
+| [v1.1.0](https://github.com/Arsench1kk/birge-commute-planner/releases/tag/v1.1.0) | 2 | arm64-v8a | `caff6b6` |
+| [v1.2.0](https://github.com/Arsench1kk/birge-commute-planner/releases/tag/v1.2.0) | 3 | arm64-v8a | `48d429b`, defence and catalogue preview variants |
 
-The APK manifests and native libraries confirm both build numbers and the ARM64 ABI. GitHub's asset digests match the local files verified by apksigner. Both public downloads also passed a byte-for-byte comparison against those files. Symbols are archived locally by build. [APK SHA-256](android-apk-sha256.txt)
+The APK manifests and native libraries confirm the build numbers and the ARM64 ABI. The v1.0.0 and v1.1.0 downloads passed a byte-for-byte comparison against their local files.
+
+GitHub Actions built the unsigned v1.2.0 APKs from `48d429b` with a separate ARM64 symbol file per variant. Both were signed on the Mac. Android Build Tools confirmed version 1.2.0, build 3 and ARM64. The package ID and signing certificate match the earlier release. Symbols are archived locally by variant. The catalogue preview uses the public Photon service and keeps trip changes in memory for the current launch. Physical Android installation remains pending. [Build run](https://github.com/Arsench1kk/birge-commute-planner/actions/runs/48293204969) · [APK SHA-256](android-apk-sha256.txt)
 
 ## Final Flutter checks
+
+The source after v1.1.0 passed 42 tests, formatting, static analysis and the layer check. The added tests cover saving a return trip as a second record, searching the demo street catalogue and retaining a house number in live and cached Photon responses. The live request was checked with MockClient. Direct Photon requests from this Mac timed out during this update.
 
 - `flutter analyze --no-pub` reported **No issues found**.
 - `dart format --output=none --set-exit-if-changed .` reported **73 files, 0 changed**.

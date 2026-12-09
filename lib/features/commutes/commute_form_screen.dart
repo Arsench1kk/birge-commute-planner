@@ -16,13 +16,13 @@ part 'commute_form_screen_state.dart';
 class CommuteFormScreen extends StatefulWidget {
   const CommuteFormScreen({
     this.start,
-    this.editing,
+    this.initial,
     required this.onSave,
     super.key,
   });
 
   final Place? start;
-  final CommuteDetails? editing;
+  final CommuteDetails? initial;
   final Future<CommutePlan?> Function(CommutePlan) onSave;
 
   @override

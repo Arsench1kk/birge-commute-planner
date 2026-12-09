@@ -7,9 +7,10 @@ import 'locations_repository.dart';
 import 'place.dart';
 
 final class LocationsNotifier extends ChangeNotifier {
-  LocationsNotifier(this._repository, this.query);
+  LocationsNotifier(this._repository, this.query, {this.demo = false});
 
   final LocationsRepository _repository;
+  final bool demo;
   String query;
   List<Place> items = const [];
   bool loading = false;

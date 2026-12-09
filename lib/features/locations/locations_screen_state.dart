@@ -28,6 +28,12 @@ class _LocationsScreenState extends State<LocationsScreen> {
       child: Column(
         children: [
           _searchField(state),
+          if (state.demo)
+            const ListTile(
+              leading: Icon(Icons.science_outlined),
+              title: Text('Офлайн-демо · ограниченный каталог'),
+              subtitle: Text('Например, Абай, Достык или Тимирязева.'),
+            ),
           if (state.stale)
             const ListTile(
               leading: Icon(Icons.cloud_off),
@@ -41,7 +47,9 @@ class _LocationsScreenState extends State<LocationsScreen> {
               retry: () => state.load(),
               emptyText: state.query.length < 2
                   ? 'Введите название места в Алматы.'
-                  : 'Места не найдены. Попробуйте другой запрос.',
+                  : state.demo
+                  ? 'Этого места нет в демо-каталоге.'
+                  : 'Места не найдены. Попробуйте название улицы и номер дома.',
               emptyAction: () {
                 _search.text = 'Abay';
                 state.changeQuery('Abay');
@@ -110,7 +118,7 @@ class _LocationsScreenState extends State<LocationsScreen> {
                 maxLines: 2,
                 overflow: TextOverflow.ellipsis,
               ),
-              subtitle: Text(place.city ?? 'Алматы'),
+              subtitle: Text(place.address),
               trailing: const Icon(Icons.chevron_right),
               onTap: () => _open(place),
             ),

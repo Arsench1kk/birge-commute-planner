@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../core/api/api_exception.dart';
 import '../../core/ui/api_message.dart';
 import '../../core/ui/busy_indicator.dart';
+import '../../core/ui/open_map.dart';
 import '../../core/ui/resource_view.dart';
 import '../../core/ui/route_names.dart';
 import 'commute_details.dart';

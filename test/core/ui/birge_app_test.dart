@@ -1,6 +1,7 @@
 import 'package:birge_commute_planner/core/api/api_exception.dart';
 import 'package:birge_commute_planner/core/ui/birge_app.dart';
 import 'package:birge_commute_planner/features/account/account_notifier.dart';
+import 'package:birge_commute_planner/features/commutes/commute_form_screen.dart';
 import 'package:birge_commute_planner/features/commutes/fake_commutes_repository.dart';
 import 'package:birge_commute_planner/features/locations/fake_locations_repository.dart';
 import 'package:flutter/material.dart';
@@ -135,6 +136,53 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Мои поездки'), findsOneWidget);
   });
+  testWidgets(
+    'return trip saves a new plan with reversed points and its own time',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(700, 1050);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      final account = AccountNotifier(TestAccountRepository(), signedIn: true);
+      final repository = FakeCommutesRepository();
+      addTearDown(account.dispose);
+      await tester.pumpWidget(app(account, repository));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Поездки'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Abay → Satpayev'));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Маршрут на карте'), findsOneWidget);
+      await tester.ensureVisible(find.text('Запланировать обратно'));
+      await tester.tap(find.text('Запланировать обратно'));
+      await tester.pumpAndSettle();
+      expect(find.text('Обратная поездка'), findsOneWidget);
+      expect(
+        tester.getTopLeft(find.text('Сатпаева')).dy,
+        lessThan(tester.getTopLeft(find.text('Абай')).dy),
+      );
+      final arrival = find.descendant(
+        of: find.byType(CommuteFormScreen),
+        matching: find.widgetWithText(TextFormField, 'Желаемое прибытие'),
+      );
+      expect(tester.widget<TextFormField>(arrival).controller?.text, isEmpty);
+      await tester.enterText(arrival, '17:30');
+      final save = find.text('Сохранить поездку');
+      await tester.ensureVisible(save);
+      await tester.tap(save);
+      await tester.pumpAndSettle();
+
+      final plans = await repository.getAll();
+      final original = FakeCommutesRepository.sample;
+      expect(plans, hasLength(2));
+      expect(await repository.getById(original.id), same(original));
+      final returned = plans.singleWhere((plan) => plan.id != original.id);
+      expect(returned.originPlaceKey, original.destinationPlaceKey);
+      expect(returned.destinationPlaceKey, original.originPlaceKey);
+      expect(returned.arrivalTime, '17:30');
+    },
+  );
   testWidgets('a newly selected endpoint clears the form validation error', (
     tester,
   ) async {
