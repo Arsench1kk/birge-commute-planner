@@ -1,2 +1,4 @@
 56e18dcc0d3bfcc82dd6d99af2ddc9f092fd3eece6d43e551fd32df05ee239d6  releases/1.0.0+1/app-arm64-v8a-release.apk
 ffacbc5fae9bdde2dec9bbdb9e9c1d604d487ea997119b454d35e9906fb3e640  releases/1.1.0+2/app-arm64-v8a-release.apk
+2130dd1eb7f5ab7edd9f127c79504c330356cfe0d921d882b9229fb4594e466a  releases/1.2.0+3/defence/birge-commute-planner-v1.2.0-defence-arm64-v8a.apk
+b9adc3200e8bee00c88774b25e15ea0d570e14152e14a264b4141b0a075fc161  releases/1.2.0+3/catalogue-preview/birge-commute-planner-v1.2.0-catalogue-preview-arm64-v8a.apk

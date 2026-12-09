@@ -106,6 +106,6 @@ The instructor's official wording is pending. This version tracks the proof coll
 - [x] Environment constants centralized in [Env](lib/core/env.dart).
 - [x] Adaptive icon, Android 12 splash, app label and network/camera declarations. [Brand assets](assets/brand) · [Android manifest](android/app/src/main/AndroidManifest.xml)
 - [x] Split ARM64 APK and obfuscation symbols prepared per version. [APK digests](docs/android-apk-sha256.txt) · [Verification report](docs/verification.md)
-- [ ] GitHub Releases with uploaded ARM64 assets.
+- [x] GitHub Releases with uploaded ARM64 assets. [v1.0.0](https://github.com/Arsench1kk/birge-commute-planner/releases/tag/v1.0.0) · [v1.1.0](https://github.com/Arsench1kk/birge-commute-planner/releases/tag/v1.1.0) · [v1.2.0](https://github.com/Arsench1kk/birge-commute-planner/releases/tag/v1.2.0)
 - [x] Analyzer, formatter, offline tests and layer check. [Test transcript](docs/flutter-tests.txt) · [Verification report](docs/verification.md)
 - [ ] Release install on physical Android and CRUD over mobile data.
