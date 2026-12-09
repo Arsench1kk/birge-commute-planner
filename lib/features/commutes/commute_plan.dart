@@ -90,6 +90,9 @@ final class CommutePlan {
       dateLabel(day).compareTo(dateLabel(startDate)) >= 0 &&
       weekdays.contains(day.weekday);
 
+  /// A null type means "all trip types".
+  bool hasType(TripType? type) => type == null || tripType == type;
+
   static bool validArrival(String input) =>
       RegExp(r'^(?:[01][0-9]|2[0-3]):[0-5][0-9]$').hasMatch(input);
 
