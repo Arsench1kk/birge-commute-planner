@@ -31,4 +31,30 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Abay → Satpayev'), findsOneWidget);
   });
+
+  testWidgets('server error shows its status and Retry restores the list', (
+    tester,
+  ) async {
+    final repo = FakeCommutesRepository()
+      ..nextError = const ServerException(503);
+    final state = CommutesNotifier(
+      repo,
+      FakeLocationsRepository(),
+      () async {},
+    );
+    addTearDown(state.dispose);
+    await state.load();
+    await tester.pumpWidget(
+      ChangeNotifierProvider.value(
+        value: state,
+        child: const MaterialApp(home: Scaffold(body: CommutesScreen())),
+      ),
+    );
+    expect(find.text('Сервер недоступен (HTTP 503).'), findsOneWidget);
+    expect(find.text('Abay → Satpayev'), findsNothing);
+    await tester.tap(find.text('Повторить'));
+    await tester.pumpAndSettle();
+    expect(find.text('Сервер недоступен (HTTP 503).'), findsNothing);
+    expect(find.text('Abay → Satpayev'), findsOneWidget);
+  });
 }
