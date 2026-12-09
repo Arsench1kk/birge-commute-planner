@@ -1,6 +1,7 @@
 import 'package:birge_commute_planner/features/commutes/commute_details.dart';
 import 'package:birge_commute_planner/features/commutes/commute_plan.dart';
 import 'package:birge_commute_planner/features/commutes/fake_commutes_repository.dart';
+import 'package:birge_commute_planner/features/commutes/trip_type.dart';
 import 'package:birge_commute_planner/features/locations/fake_locations_repository.dart';
 import 'package:birge_commute_planner/features/locations/place.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -48,6 +49,12 @@ void main() {
       expect(fixture.runsOn(DateTime(2026, 1, 4)), isFalse);
     },
   );
+
+  test('a trip type filter matches its own type and null matches all', () {
+    expect(fixture.hasType(null), isTrue);
+    expect(fixture.hasType(TripType.study), isTrue);
+    expect(fixture.hasType(TripType.work), isFalse);
+  });
 
   test('joins full OSM keys and leaves a missing place absent', () {
     final wrong = Place.fromJson({

@@ -6,6 +6,7 @@ import '../locations/place.dart';
 import 'commute_details.dart';
 import 'commute_plan.dart';
 import 'commutes_repository.dart';
+import 'trip_type.dart';
 
 final class CommutesNotifier extends ChangeNotifier {
   CommutesNotifier(this._commutes, this._locations, this._endSession);
@@ -20,6 +21,19 @@ final class CommutesNotifier extends ChangeNotifier {
   bool saving = false;
   bool _disposed = false;
   bool get busy => loading || saving;
+
+  /// The trip type chosen on My Commutes; null shows every plan.
+  TripType? filter;
+
+  /// Plans shown on My Commutes. The loaded list itself is never changed.
+  List<CommutePlan> get visible =>
+      List.unmodifiable(items.where((plan) => plan.hasType(filter)));
+
+  void setFilter(TripType? value) {
+    if (filter == value) return;
+    filter = value;
+    _changed();
+  }
 
   List<CommutePlan> plansOn(DateTime date) =>
       items.where((item) => item.runsOn(date)).toList()

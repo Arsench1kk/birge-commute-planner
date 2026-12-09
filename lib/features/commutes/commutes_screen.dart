@@ -7,6 +7,7 @@ import '../../core/ui/route_names.dart';
 import 'commute_card.dart';
 import 'commute_plan.dart';
 import 'commutes_notifier.dart';
+import 'trip_type.dart';
 
 class CommutesScreen extends StatelessWidget {
   const CommutesScreen({super.key});
@@ -24,6 +25,9 @@ class CommutesScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final state = context.watch<CommutesNotifier>();
+    final plans = state.visible;
+    // Empty because of the chip, not because nothing is saved.
+    final filteredOut = plans.isEmpty && state.items.isNotEmpty;
     return Column(
       children: [
         Padding(
@@ -37,19 +41,24 @@ class CommutesScreen extends StatelessWidget {
             ),
           ),
         ),
+        _filters(state),
         Expanded(
           child: ResourceView(
             loading: state.loading,
             error: state.error,
-            empty: state.items.isEmpty,
+            empty: plans.isEmpty,
             retry: state.load,
-            emptyAction: () => _add(context),
-            emptyText: 'У вас пока нет поездок. Добавьте первую.',
-            emptyLabel: 'Запланировать',
+            emptyAction: filteredOut
+                ? () => state.setFilter(null)
+                : () => _add(context),
+            emptyText: filteredOut
+                ? 'Нет поездок этого типа.'
+                : 'У вас пока нет поездок. Добавьте первую.',
+            emptyLabel: filteredOut ? 'Показать все' : 'Запланировать',
             child: LayoutBuilder(
               builder: (context, constraints) => RefreshIndicator(
                 onRefresh: state.load,
-                child: _list(context, state, constraints.maxWidth),
+                child: _list(context, plans, constraints.maxWidth),
               ),
             ),
           ),
@@ -58,16 +67,39 @@ class CommutesScreen extends StatelessWidget {
     );
   }
 
-  Widget _list(BuildContext context, CommutesNotifier state, double width) {
+  Widget _filters(CommutesNotifier state) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 16),
+    child: Align(
+      alignment: Alignment.centerLeft,
+      child: Wrap(
+        spacing: 6,
+        children: [
+          ChoiceChip(
+            label: const Text('Все'),
+            selected: state.filter == null,
+            onSelected: (_) => state.setFilter(null),
+          ),
+          for (final type in TripType.values)
+            ChoiceChip(
+              label: Text(type.label),
+              selected: state.filter == type,
+              onSelected: (_) => state.setFilter(type),
+            ),
+        ],
+      ),
+    ),
+  );
+
+  Widget _list(BuildContext context, List<CommutePlan> plans, double width) {
     Widget item(BuildContext context, int index) =>
-        CommuteCard(plan: state.items[index]);
+        CommuteCard(plan: plans[index]);
     const padding = EdgeInsets.all(16);
     const physics = AlwaysScrollableScrollPhysics();
     if (width < 600) {
       return ListView.separated(
         padding: padding,
         physics: physics,
-        itemCount: state.items.length,
+        itemCount: plans.length,
         separatorBuilder: (_, _) => const SizedBox(height: 12),
         itemBuilder: item,
       );
@@ -75,7 +107,7 @@ class CommutesScreen extends StatelessWidget {
     return GridView.builder(
       padding: padding,
       physics: physics,
-      itemCount: state.items.length,
+      itemCount: plans.length,
       gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
         crossAxisCount: 2,
         mainAxisExtent:

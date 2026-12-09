@@ -5,6 +5,7 @@ import 'package:birge_commute_planner/features/commutes/commute_plan.dart';
 import 'package:birge_commute_planner/features/commutes/commutes_notifier.dart';
 import 'package:birge_commute_planner/features/commutes/commutes_repository.dart';
 import 'package:birge_commute_planner/features/commutes/fake_commutes_repository.dart';
+import 'package:birge_commute_planner/features/commutes/trip_type.dart';
 import 'package:birge_commute_planner/features/locations/fake_locations_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -59,6 +60,33 @@ void main() {
     await state.load();
     expect(state.items, isEmpty);
     expect(invalidations, 1);
+  });
+
+  test('the type filter narrows the view and keeps the loaded list', () async {
+    final work = FakeCommutesRepository.sample.copyWith(
+      id: 'work',
+      tripType: TripType.work,
+    );
+    final state = CommutesNotifier(
+      FakeCommutesRepository(seed: [FakeCommutesRepository.sample, work]),
+      FakeLocationsRepository(),
+      () async {},
+    );
+    addTearDown(state.dispose);
+    await state.load();
+    var notified = 0;
+    state.addListener(() => notified++);
+
+    state.setFilter(TripType.work);
+    expect(state.visible.single.id, 'work');
+    expect(state.items, hasLength(2));
+    expect(notified, 1);
+
+    state.setFilter(TripType.work);
+    expect(notified, 1);
+
+    state.setFilter(null);
+    expect(state.visible, hasLength(2));
   });
 
   test('two saves while one POST is pending only send one request', () async {
