@@ -12,12 +12,16 @@ final class TestAccountRepository implements AccountRepository {
   @override
   Future<bool> hasSession() async => signedIn;
 
-  @override
-  Future<void> signIn(String email, String password) async {
+  void _check() {
     if (nextError case final error?) {
       nextError = null;
       throw error;
     }
+  }
+
+  @override
+  Future<void> signIn(String email, String password) async {
+    _check();
     signedIn = true;
   }
 
@@ -25,8 +29,10 @@ final class TestAccountRepository implements AccountRepository {
   Future<void> signOut() async => signedIn = false;
 
   @override
-  Future<void> saveDark(bool value) async =>
-      settings = settings.copyWith(dark: value);
+  Future<void> saveDark(bool value) async {
+    _check();
+    settings = settings.copyWith(dark: value);
+  }
 
   @override
   Future<void> saveQuery(String value) async =>
