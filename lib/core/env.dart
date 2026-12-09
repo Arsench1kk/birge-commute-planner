@@ -2,6 +2,8 @@ import 'package:flutter/foundation.dart';
 
 abstract final class Env {
   static const useFakes = bool.fromEnvironment('USE_FAKES');
+  static const useFakeCommutes =
+      useFakes || bool.fromEnvironment('USE_FAKE_COMMUTES');
   static const name = String.fromEnvironment('ENV', defaultValue: 'local');
   static const _catalogue = String.fromEnvironment(
     'CATALOGUE_ORIGIN',

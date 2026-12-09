@@ -111,4 +111,44 @@ void main() {
       ),
     );
   });
+
+  test(
+    'passes a street and house query to Photon and keeps the address',
+    () async {
+      const query = 'Розыбакиева 247';
+      final online = repository(
+        MockClient((request) async {
+          expect(request.url.queryParameters['q'], query);
+          expect(request.url.queryParameters['limit'], '12');
+          return http.Response(
+            jsonEncode({
+              'features': [
+                {
+                  'properties': {
+                    'osm_type': 'W',
+                    'osm_id': 42,
+                    'city': 'Алматы',
+                    'street': 'улица Розыбакиева',
+                    'housenumber': '247',
+                  },
+                  'geometry': {
+                    'coordinates': [76.893, 43.220],
+                  },
+                },
+              ],
+            }),
+            200,
+            headers: {'content-type': 'application/json; charset=utf-8'},
+          );
+        }),
+      );
+      final place = (await online.search(query)).places.single;
+      expect(place.label, 'улица Розыбакиева 247');
+      expect(place.address, 'Алматы');
+      final renamed = await repository(
+        MockClient((_) async => throw const SocketException('offline')),
+      ).search(query);
+      expect(renamed.places.single.houseNumber, '247');
+    },
+  );
 }

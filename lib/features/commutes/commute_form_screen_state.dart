@@ -2,15 +2,14 @@ part of 'commute_form_screen.dart';
 
 class _CommuteFormScreenState extends State<CommuteFormScreen> {
   final _form = GlobalKey<FormState>();
-  CommutePlan? get _initial => widget.editing?.plan;
-  late Place? _origin = widget.editing?.origin ?? widget.start;
-  late Place? _destination = widget.editing?.destination;
+  CommutePlan? get _initial => widget.initial?.plan;
+  bool get _isReturnDraft => _initial?.id.isEmpty ?? false;
+  late Place? _origin = widget.initial?.origin ?? widget.start;
+  late Place? _destination = widget.initial?.destination;
   late DateTime _date = _initial?.startDate ?? almatyToday();
   late DateTime _initialDate = _date;
   late final _dateText = TextEditingController(text: dateLabel(_date));
-  late final _arrival = TextEditingController(
-    text: _initial?.arrivalTime ?? '08:30',
-  );
+  late final _arrival = TextEditingController(text: _initialArrival);
   late final _walk = TextEditingController(
     text: '${_initial?.maxWalkMinutes ?? 10}',
   );
@@ -23,6 +22,9 @@ class _CommuteFormScreenState extends State<CommuteFormScreen> {
   bool _asking = false;
   String? _error;
 
+  String get _initialArrival =>
+      _isReturnDraft ? '' : _initial?.arrivalTime ?? '08:30';
+
   String? get _originKey => _origin?.key ?? _initial?.originPlaceKey;
   String? get _destinationKey =>
       _destination?.key ?? _initial?.destinationPlaceKey;
@@ -33,7 +35,7 @@ class _CommuteFormScreenState extends State<CommuteFormScreen> {
     return _originKey != (initial?.originPlaceKey ?? widget.start?.key) ||
         _destinationKey != initial?.destinationPlaceKey ||
         _date != _initialDate ||
-        _arrival.text != (initial?.arrivalTime ?? '08:30') ||
+        _arrival.text != _initialArrival ||
         _walk.text != '${initial?.maxWalkMinutes ?? 10}' ||
         _note.text != (initial?.note ?? '') ||
         _type != (initial?.tripType ?? TripType.study) ||
@@ -162,7 +164,11 @@ class _CommuteFormScreenState extends State<CommuteFormScreen> {
       onPopInvokedWithResult: _leave,
       child: Scaffold(
         appBar: AppBar(
-          title: Text(_initial == null ? 'Новая поездка' : 'Редактирование'),
+          title: Text(switch (_initial) {
+            null => 'Новая поездка',
+            CommutePlan(id: '') => 'Обратная поездка',
+            _ => 'Редактирование',
+          }),
         ),
         body: SafeArea(
           child: Form(

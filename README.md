@@ -6,7 +6,7 @@ A student or worker in Almaty can find two places, save a recurring commute and 
 
 ## Android releases
 
-Each release includes a signed ARM64 APK in defence mode and its SHA-256 checksum. [v1.1.0 (latest)](https://github.com/Arsench1kk/birge-commute-planner/releases/tag/v1.1.0) · [v1.0.0 (milestone)](https://github.com/Arsench1kk/birge-commute-planner/releases/tag/v1.0.0)
+The defence APK works offline. The v1.2.0 catalogue preview uses Photon for street and address search and keeps trip edits in memory for the current launch. Both are signed Android ARM64 builds. [v1.2.0](https://github.com/Arsench1kk/birge-commute-planner/releases/tag/v1.2.0) · [v1.1.0](https://github.com/Arsench1kk/birge-commute-planner/releases/tag/v1.1.0) · [v1.0.0 (milestone)](https://github.com/Arsench1kk/birge-commute-planner/releases/tag/v1.0.0)
 
 ## Run
 
@@ -19,6 +19,8 @@ flutter run --no-pub --dart-define=USE_FAKES=true
 
 Demo login is `commute@example.com` / `birge2026`. In fake mode, edits last for the current launch. The demo token and device settings persist separately.
 
+The offline demo searches a fixed catalogue. Try `Абай`, `Достык` or `Тимирязева`. Use the live preset for street and house-number queries across the configured Almaty search area.
+
 For Photon and real CRUD through the local mock, start `./tool/mock.sh` in another terminal, then run:
 
 ```sh
@@ -26,6 +28,8 @@ flutter run --dart-define-from-file=env/local.android.json
 ```
 
 Use `env/local.ios.json` for the iOS simulator. The app appends `/commute-plans` to the configured CRUD origin. Use synthetic data with a dedicated mock instance.
+
+Open a trip and choose **Запланировать обратно** to prefill a new trip with reversed endpoints. Enter the return arrival time and save it to the week. **Маршрут на карте** opens OpenStreetMap with both endpoints when their coordinates are available.
 
 ## Architecture
 
@@ -44,7 +48,7 @@ dart format --output=none --set-exit-if-changed .
 flutter test --no-pub -r expanded
 ```
 
-The final run passed 39 tests in 9.67 seconds. Static analysis, formatting and the layer check were clean.
+The current source passes 42 tests, including the return trip flow, offline street search and house-number parsing. Static analysis, formatting and the layer check were clean.
 
 [Recorded demo from the signed Android APK](docs/main-flow.mp4) · [Verification report](docs/verification.md) · [63-row audit](docs/compliance.md) · [Postman collection](docs/birge-commute.postman_collection.json) · [Newman run](docs/newman-run.txt) · [Package decisions](docs/packages.md)
 
@@ -81,11 +85,11 @@ Put the owner's signing properties in the ignored `android/key.properties`. The 
 
 ```sh
 flutter build apk --release --split-per-abi --obfuscate \
-  --split-debug-info=releases/1.1.0+2/symbols \
+  --split-debug-info=releases/1.2.0+3/symbols \
   --dart-define-from-file=env/defence.json
 ```
 
-For an online release, use `--dart-define-from-file=env/prod.json` and pass the managed endpoint via `--dart-define=CRUD_ORIGIN=...`. [Changelog](CHANGELOG.md) · [Signing and builds](docs/verification.md)
+For the catalogue preview, use `--dart-define-from-file=env/catalogue-preview.json` and write symbols to a separate directory. For a fully online release, use `--dart-define-from-file=env/prod.json` and pass the managed endpoint via `--dart-define=CRUD_ORIGIN=...`. [Changelog](CHANGELOG.md) · [Signing and builds](docs/verification.md)
 
 ### Pre-release checklist
 

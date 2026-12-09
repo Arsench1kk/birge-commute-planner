@@ -57,4 +57,26 @@ void main() {
     expect(find.text('Абай'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('demo search shows other streets and explains missing coverage', (
+    tester,
+  ) async {
+    final state = LocationsNotifier(FakeLocationsRepository(), '', demo: true);
+    addTearDown(state.dispose);
+    await tester.pumpWidget(
+      ChangeNotifierProvider.value(
+        value: state,
+        child: const MaterialApp(home: Scaffold(body: LocationsScreen())),
+      ),
+    );
+    expect(find.text('Офлайн-демо · ограниченный каталог'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'Алматы Тимирязева');
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pumpAndSettle();
+    expect(find.text('улица Тимирязева'), findsOneWidget);
+    await tester.enterText(find.byType(TextField), 'несуществующая улица');
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pumpAndSettle();
+    expect(find.text('Этого места нет в демо-каталоге.'), findsOneWidget);
+  });
 }

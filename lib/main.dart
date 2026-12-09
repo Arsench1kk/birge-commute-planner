@@ -43,14 +43,16 @@ Future<void> main() async {
       ApiClient(transport, host: Env.catalogue, secureStore: secure),
       CatalogueCache(),
     );
-    commutes = HttpCommutesRepository(
-      ApiClient(
-        transport,
-        host: Env.crud,
-        secureStore: secure,
-        requiresSession: true,
-      ),
-    );
+    commutes = Env.useFakeCommutes
+        ? FakeCommutesRepository(seed: const [])
+        : HttpCommutesRepository(
+            ApiClient(
+              transport,
+              host: Env.crud,
+              secureStore: secure,
+              requiresSession: true,
+            ),
+          );
   }
 
   final package = await PackageInfo.fromPlatform();
@@ -62,6 +64,7 @@ Future<void> main() async {
         locations: locations,
         commutes: commutes,
         package: package,
+        demoCatalogue: Env.useFakes,
       ),
     ),
   );

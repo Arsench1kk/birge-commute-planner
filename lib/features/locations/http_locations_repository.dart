@@ -19,7 +19,7 @@ final class HttpLocationsRepository implements LocationsRepository {
     try {
       final response = await _api.get(
         '/api/',
-        query: {'q': query, 'bbox': '76.80,43.15,77.05,43.36', 'limit': '5'},
+        query: {'q': query, 'bbox': '76.80,43.15,77.05,43.36', 'limit': '12'},
       );
       final responseJson = parseResource('Photon', () => response as Json);
       final places = _parse(responseJson, query);

@@ -145,10 +145,27 @@ class _CommuteDetailsScreenState extends State<CommuteDetailsScreen> {
           ),
         ),
         const SizedBox(height: 20),
+        if (details.directionsUri case final uri?)
+          OutlinedButton.icon(
+            onPressed: () => openMap(context, uri),
+            icon: const Icon(Icons.map_outlined),
+            label: const Text('Маршрут на карте'),
+          ),
         FilledButton.icon(
           onPressed: busy ? null : () => _edit(details),
           icon: busy ? const BusyIndicator() : const Icon(Icons.edit_outlined),
           label: const Text('Редактировать'),
+        ),
+        OutlinedButton.icon(
+          onPressed: busy
+              ? null
+              : () => Navigator.pushNamed<CommutePlan>(
+                  context,
+                  Routes.commuteForm,
+                  arguments: details.returnDraft(),
+                ),
+          icon: const Icon(Icons.swap_vert),
+          label: const Text('Запланировать обратно'),
         ),
         TextButton(
           onPressed: busy ? null : _delete,

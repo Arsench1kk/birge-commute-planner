@@ -45,7 +45,9 @@ class AboutScreen extends StatelessWidget {
           ListTile(
             title: const Text('Поездки'),
             subtitle: Text(
-              Env.useFakes ? 'Офлайн-демо' : Env.crud?.host ?? 'Адрес не задан',
+              Env.useFakeCommutes
+                  ? 'Демо · до закрытия приложения'
+                  : Env.crud?.host ?? 'Адрес не задан',
             ),
           ),
           const ListTile(

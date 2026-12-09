@@ -23,6 +23,8 @@ The APK manifests and native libraries confirm both build numbers and the ARM64 
 
 ## Final Flutter checks
 
+The source after v1.1.0 passed 42 tests, formatting, static analysis and the layer check. The added tests cover saving a return trip as a second record, searching the demo street catalogue and retaining a house number in live and cached Photon responses. The live request was checked with MockClient. Direct Photon requests from this Mac timed out during this update.
+
 - `flutter analyze --no-pub` reported **No issues found**.
 - `dart format --output=none --set-exit-if-changed .` reported **73 files, 0 changed**.
 - `./tool/check_layers.sh` completed with empty output. A separate structure scan found one class per file and a longest widget build of 55 lines.

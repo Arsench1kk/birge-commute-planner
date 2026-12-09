@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0
+
+- Plan a return trip from a saved trip's details, with reversed endpoints and a separate arrival time.
+- Open directions in OpenStreetMap from the two resolved endpoints.
+- Identify the offline catalogue in the search screen and include more Almaty streets. Show house numbers returned by Photon and allow up to 12 live results.
+- Provide a live-catalogue preview with in-memory trips alongside the offline defence build.
+
 ## 1.1.0
 
 - Improved compact and wide catalogue and commute layouts.

@@ -27,12 +27,14 @@ class BirgeApp extends StatelessWidget {
     required this.locations,
     required this.commutes,
     required this.package,
+    this.demoCatalogue = false,
     super.key,
   });
 
   final LocationsRepository locations;
   final CommutesRepository commutes;
   final PackageInfo package;
+  final bool demoCatalogue;
 
   @override
   Widget build(BuildContext context) {
@@ -80,7 +82,7 @@ class BirgeApp extends StatelessWidget {
   }
 
   LocationsNotifier _locations(String query) {
-    final state = LocationsNotifier(locations, query);
+    final state = LocationsNotifier(locations, query, demo: demoCatalogue);
     unawaited(state.load());
     return state;
   }
@@ -101,14 +103,18 @@ class BirgeApp extends StatelessWidget {
     ) =>
       MaterialPageRoute<Place>(
         settings: settings,
-        builder: (_) => LocationDetailsScreen(place: place, picking: picking),
+        builder: (_) => LocationDetailsScreen(
+          place: place,
+          picking: picking,
+          demo: demoCatalogue,
+        ),
       ),
     RouteSettings(name: Routes.commuteForm, :final arguments) =>
       MaterialPageRoute<CommutePlan>(
         settings: settings,
         builder: (context) => CommuteFormScreen(
           start: arguments is Place ? arguments : null,
-          editing: arguments is CommuteDetails ? arguments : null,
+          initial: arguments is CommuteDetails ? arguments : null,
           onSave: (plan) => context.read<CommutesNotifier>().save(plan),
         ),
       ),
