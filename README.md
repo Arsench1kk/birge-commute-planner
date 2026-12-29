@@ -1,6 +1,12 @@
-# BIRGE Commute Planner
+# BIRGE Commute Planner · Flutter course project
 
-A student or worker in Almaty can find two places, save a recurring commute and see the plan in a weekly schedule.
+Find two places in Almaty, save a recurring commute and check the weekly schedule. This standalone Flutter project explores the passenger experience. The [native iOS apps and thesis project](https://github.com/Arsench1kk/birge-ios) live in a separate repository.
+
+## Try the Android demo
+
+The [v1.2.0 release](https://github.com/Arsench1kk/birge-commute-planner/releases/tag/v1.2.0) offers two ARM64 builds. Choose the **Defence** build to try the app offline or the **Catalogue preview** build to search online with Photon. The [v1.2.0 source](https://github.com/Arsench1kk/birge-commute-planner/tree/v1.2.0) includes return trips and directions. The setup instructions below apply to this branch.
+
+The [location repository](lib/features/locations/http_locations_repository.dart) saves successful searches and can return a matching cached result when a request fails.
 
 <img src="docs/catalogue.png" alt="Live catalogue" width="220"> <img src="docs/form.png" alt="Commute form" width="220"> <img src="docs/commutes.png" alt="My Commutes" width="220"> <img src="docs/details.png" alt="The saved commute and its two locations" width="220">
 
@@ -95,6 +101,6 @@ The instructor's official wording is pending. This version tracks the proof coll
 - [x] Environment constants centralized in [Env](lib/core/env.dart).
 - [x] Adaptive icon, Android 12 splash, app label and network/camera declarations. [Brand assets](assets/brand) · [Android manifest](android/app/src/main/AndroidManifest.xml)
 - [x] Split ARM64 APK and obfuscation symbols prepared per version. [APK digests](docs/android-apk-sha256.txt) · [Verification report](docs/verification.md)
-- [ ] GitHub Releases with uploaded ARM64 assets.
+- [x] [v1.2.0 Android ARM64 builds](https://github.com/Arsench1kk/birge-commute-planner/releases/tag/v1.2.0) uploaded to GitHub Releases.
 - [x] Analyzer, formatter, offline tests and layer check. [Test transcript](docs/flutter-tests.txt) · [Verification report](docs/verification.md)
 - [ ] Release install on physical Android and CRUD over mobile data.
